@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:flavor_crystal"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.full_flavors.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.full_flavors.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/bathed_in_starlight",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

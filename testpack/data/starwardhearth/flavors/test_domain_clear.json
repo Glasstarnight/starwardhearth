@@ -1,0 +1,25 @@
+{
+  "name": {
+    "zh_cn": "测试·领域清效果",
+    "en_us": "Test: Domain Clear"
+  },
+  "icon": "minecraft:milk_bucket",
+  "ingredient": [
+    "minecraft:milk_bucket"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_clear",
+      "text": {
+        "zh_cn": "领域内每秒清除中毒与凋零",
+        "en_us": "Poison and wither are cleared every second in the domain"
+      },
+      "polarity": "positive",
+      "clear": [
+        "minecraft:poison",
+        "minecraft:wither"
+      ]
+    }
+  ]
+}

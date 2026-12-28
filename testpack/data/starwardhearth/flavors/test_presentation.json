@@ -1,0 +1,53 @@
+{
+  "name": {
+    "zh_cn": "测试·粒子与音效",
+    "en_us": "Test: Particle & Sound"
+  },
+  "icon": "minecraft:sugar",
+  "ingredient": [
+    "minecraft:sugar"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加风味时迸出火星",
+        "en_us": "Sparks burst when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:flame",
+      "count": 12,
+      "radius": 1.5,
+      "height": 1.0,
+      "speed": 0.03,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "激活星引时一声轻响",
+        "en_us": "A soft chime when the star guide activates"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:block.amethyst_cluster.place",
+      "volume": 1.0,
+      "pitch": 1.4,
+      "trigger": "activate"
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "星核被拆除时炸出一圈末影尘",
+        "en_us": "A ring of end-rod dust when the core is broken"
+      },
+      "polarity": "negative",
+      "particle": "minecraft:end_rod",
+      "count": 24,
+      "radius": 2.0,
+      "height": 0.5,
+      "speed": 0.08,
+      "trigger": "shatter"
+    }
+  ]
+}

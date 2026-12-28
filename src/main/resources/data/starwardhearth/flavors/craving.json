@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh_cn": "渴望",
+    "en_us": "Craving"
+  },
+  "color": "#87CEEB",
+  "icon": "minecraft:poisonous_potato",
+  "ingredient": [
+    "minecraft:poisonous_potato"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_exp",
+      "text": {
+        "zh_cn": "领域内经验获取 ×2",
+        "en_us": "Experience gain ×2 in the domain"
+      },
+      "polarity": "positive",
+      "multiplier": 2.0
+    },
+    {
+      "type": "domain_starve",
+      "text": {
+        "zh_cn": "领域内饥饿消耗度每秒 +0.1",
+        "en_us": "Exhaustion +0.1 per second in the domain"
+      },
+      "polarity": "negative",
+      "amount": 0.1
+    }
+  ]
+}

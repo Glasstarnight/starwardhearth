@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "starwardhearth:star_core",
+    "starwardhearth:astrolabe",
+    "starwardhearth:star_anchor"
+  ]
+}

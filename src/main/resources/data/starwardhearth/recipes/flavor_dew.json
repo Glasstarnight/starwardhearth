@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "starwardhearth:star_dust"
+    }
+  ],
+  "result": {
+    "item": "starwardhearth:flavor_dew",
+    "count": 1
+  }
+}

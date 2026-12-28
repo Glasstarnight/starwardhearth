@@ -1,0 +1,45 @@
+{
+  "name": {
+    "zh_cn": "测试·领域四规则",
+    "en_us": "Test: Domain Rules"
+  },
+  "icon": "minecraft:paper",
+  "ingredient": [
+    "minecraft:paper"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_fall_damage",
+      "text": {
+        "zh_cn": "领域内落地免摔",
+        "en_us": "No fall damage in the domain"
+      },
+      "value": true
+    },
+    {
+      "type": "domain_spawn",
+      "text": {
+        "zh_cn": "领域内抑制自然刷怪",
+        "en_us": "Natural spawning suppressed in the domain"
+      },
+      "value": true
+    },
+    {
+      "type": "domain_explosion",
+      "text": {
+        "zh_cn": "领域内方块免疫爆炸",
+        "en_us": "Blocks are explosion-proof in the domain"
+      },
+      "value": true
+    },
+    {
+      "type": "domain_sleep",
+      "text": {
+        "zh_cn": "领域内随时可以睡觉",
+        "en_us": "You can sleep anytime in the domain"
+      },
+      "value": true
+    }
+  ]
+}

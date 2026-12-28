@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:astrolabe"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.astrolabe.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.astrolabe.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/discover",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

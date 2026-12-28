@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh_cn": "测试·离开惩罚多效果",
+    "en_us": "Test: Multiple Leave Effects"
+  },
+  "icon": "minecraft:honeycomb",
+  "ingredient": [
+    "minecraft:honeycomb"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_leave_penalty",
+      "text": {
+        "zh_cn": "离开领域获得 10 秒虚弱",
+        "en_us": "Leaving applies 10s Weakness"
+      },
+      "polarity": "negative",
+      "effect": "minecraft:weakness",
+      "duration_ticks": 200
+    },
+    {
+      "type": "domain_leave_penalty",
+      "text": {
+        "zh_cn": "离开领域获得 30 秒缓慢",
+        "en_us": "Leaving applies 30s Slowness"
+      },
+      "polarity": "negative",
+      "effect": "minecraft:slowness",
+      "duration_ticks": 600
+    }
+  ]
+}

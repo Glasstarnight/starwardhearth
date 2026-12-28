@@ -1,0 +1,58 @@
+{
+  "name": {
+    "zh_cn": "探索",
+    "en_us": "Exploration"
+  },
+  "color": "#3FA796",
+  "icon": "minecraft:spyglass",
+  "ingredient": [
+    "minecraft:spyglass"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "search",
+      "text": {
+        "zh_cn": "占星仪搜索范围扩大（每级 ×1.2）",
+        "en_us": "Wider astrolabe search (×1.2 per level)"
+      },
+      "polarity": "positive",
+      "radius_multiplier": 1.2
+    },
+    {
+      "type": "discovery_toll",
+      "text": {
+        "zh_cn": "每次搜索消耗 1 级经验（每级递增）",
+        "en_us": "Each search costs 1 experience level (scales with level)"
+      },
+      "polarity": "negative",
+      "experience": 1
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时浮起一圈星图符文",
+        "en_us": "Runes of a star chart float up when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:enchant",
+      "count": 18,
+      "radius": 1.8,
+      "height": 1.2,
+      "speed": 0.02,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声清亮的共鸣",
+        "en_us": "A bright chime when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:block.amethyst_cluster.place",
+      "volume": 0.8,
+      "pitch": 1.6,
+      "trigger": "attach"
+    }
+  ]
+}

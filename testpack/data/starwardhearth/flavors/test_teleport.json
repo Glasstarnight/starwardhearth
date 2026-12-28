@@ -1,0 +1,36 @@
+{
+  "name": {
+    "zh_cn": "测试·传送与传送费",
+    "en_us": "Test: Teleport & Toll"
+  },
+  "icon": "minecraft:ender_pearl",
+  "ingredient": [
+    "minecraft:ender_pearl"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "teleport",
+      "text": {
+        "zh_cn": "这台北核视为露天（头顶有方块也不算失谐）",
+        "en_us": "Treated as outdoors (no dissonance even with a roof)"
+      },
+      "polarity": "positive",
+      "treat_as_outdoors": true
+    },
+    {
+      "type": "teleport_toll",
+      "text": {
+        "zh_cn": "每次传送消耗 2 点饥饿、1 级经验、1 个面包，落地后虚弱 10 秒",
+        "en_us": "Each teleport costs 2 hunger, 1 XP level and 1 bread, then applies 10s Weakness"
+      },
+      "polarity": "negative",
+      "hunger": 2,
+      "experience": 1,
+      "item": "minecraft:bread",
+      "count": 1,
+      "effect": "minecraft:weakness",
+      "duration_ticks": 200
+    }
+  ]
+}

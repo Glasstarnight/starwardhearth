@@ -1,0 +1,59 @@
+{
+  "name": {
+    "zh_cn": "斗争",
+    "en_us": "Strife"
+  },
+  "color": "#C0392B",
+  "icon": "minecraft:goat_horn",
+  "ingredient": [
+    "minecraft:goat_horn",
+    "minecraft:crossbow"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "player_status",
+      "text": {
+        "zh_cn": "领域内获得力量 I（10 秒）",
+        "en_us": "Strength I in the domain (10s)"
+      },
+      "effect": "minecraft:strength",
+      "amplifier_per_level": 0,
+      "duration_ticks": 200
+    },
+    {
+      "type": "domain_spawn",
+      "text": {
+        "zh_cn": "领域内不再抑制刷怪",
+        "en_us": "No mob spawn suppression in the domain"
+      },
+      "value": false
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时迸出一圈击打火花",
+        "en_us": "A burst of hit sparks when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:crit",
+      "count": 14,
+      "radius": 1.2,
+      "height": 0.8,
+      "speed": 0.06,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声重击",
+        "en_us": "A heavy strike when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:entity.player.attack.strong",
+      "volume": 0.7,
+      "pitch": 1.0,
+      "trigger": "attach"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,natural=false": { "model": "starwardhearth:block/fallen_star_cluster" },
+    "facing=east,natural=false": { "model": "starwardhearth:block/fallen_star_cluster", "y": 90 },
+    "facing=south,natural=false": { "model": "starwardhearth:block/fallen_star_cluster", "y": 180 },
+    "facing=west,natural=false": { "model": "starwardhearth:block/fallen_star_cluster", "y": 270 },
+    "facing=north,natural=true": { "model": "starwardhearth:block/fallen_star_cluster" },
+    "facing=east,natural=true": { "model": "starwardhearth:block/fallen_star_cluster", "y": 90 },
+    "facing=south,natural=true": { "model": "starwardhearth:block/fallen_star_cluster", "y": 180 },
+    "facing=west,natural=true": { "model": "starwardhearth:block/fallen_star_cluster", "y": 270 }
+  }
+}

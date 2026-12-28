@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "starwardhearth:block/star_core_activated",
+    "particle": "starwardhearth:block/star_core_activated"
+  }
+}

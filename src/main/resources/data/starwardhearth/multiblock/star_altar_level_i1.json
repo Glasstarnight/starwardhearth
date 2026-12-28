@@ -1,0 +1,11 @@
+{
+  "priority": 5,
+  "level": 1,
+  "parts": [
+    { "pos": [0, 0, 0], "core": true },
+    { "pos": [1, 0, 1], "tag": "forge:stone" },
+    { "pos": [1, 0, -1], "tag": "forge:stone" },
+    { "pos": [-1, 0, 1], "tag": "forge:stone" },
+    { "pos": [-1, 0, -1], "tag": "forge:stone" }
+  ]
+}

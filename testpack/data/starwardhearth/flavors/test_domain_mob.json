@@ -1,0 +1,28 @@
+{
+  "name": {
+    "zh_cn": "测试·领域刷怪黑名单",
+    "en_us": "Test: Domain Mob Blacklist"
+  },
+  "icon": "minecraft:rotten_flesh",
+  "ingredient": [
+    "minecraft:rotten_flesh"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_mob",
+      "text": {
+        "zh_cn": "领域内不生成僵尸、骷髅与其它怪物",
+        "en_us": "No zombies, skeletons or other monsters spawn in the domain"
+      },
+      "polarity": "positive",
+      "mobs": [
+        "minecraft:zombie",
+        "minecraft:skeleton"
+      ],
+      "categories": [
+        "monster"
+      ]
+    }
+  ]
+}

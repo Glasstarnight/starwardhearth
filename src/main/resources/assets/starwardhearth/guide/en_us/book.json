@@ -1,0 +1,980 @@
+{
+  "format": 1,
+  "chapters": [
+    {
+      "id": "overview",
+      "icon": "star_dust",
+      "title": "At a Glance",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "At a Glance",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Starward Hearth is a teleport network with no menu at all: place a Star Core, light its Starward, then look up and click the star you want. No list, no waypoint screen - the stars themselves are the destinations."
+            },
+            {
+              "type": "items",
+              "items": ["star_dust", "star_key", "star_core", "astrolabe"],
+              "labels": true
+            },
+            {
+              "type": "text",
+              "text": "The chain: gather -> key -> place -> light -> look up -> go."
+            },
+            {
+              "type": "text",
+              "text": "Once a Starward reaches level 2 it also claims a patch of ground around its core; and if you want to give a core some character, drop something onto it. Those two are chapters 6 and 7."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Source", "value": "meteors at night" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "New here? Read chapter 1 first. Looking up a feature? Use the chapter list on the left. Unsure about a term? Chapter 8 explains each in one line. Something broken? Chapter 9 has the usual answers."
+            },
+            {
+              "type": "note",
+              "text": "Lost this book? Craft it again from 1 book + 1 Fallen Star Dust. Dust comes from meteors, so you can never truly run out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "icon": "star_core",
+      "title": "Lighting Your First Starward",
+      "sections": [
+        {
+          "id": "dust",
+          "title": "Where Star Dust Comes From",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Meteors fall at random during the night. When one hits the ground it may leave a glowing Fallen Star Cluster; punch it and you get Fallen Star Dust. Being hit directly by a meteor also drops dust (and hurts a little)."
+            },
+            {
+              "type": "items",
+              "items": ["star_dust"]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Breaking one cluster", "value": "{dustMin}~{dustMax}" },
+                { "label": "Chance to leave a cluster", "value": "{clusterChance}%" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Star Dust is the only crafting material for Star Cores and Astrolabes. Do not burn it or bury it in a chest before you have a stack."
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "title": "Where the Star Key Comes From",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "There is exactly one source: meteors. Breaking a Fallen Star Cluster may drop a key; being hit by a meteor may drop one too. It cannot be crafted, traded, or duplicated - lose the key and this whole line stops."
+            },
+            {
+              "type": "items",
+              "items": ["star_key"]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "From a Fallen Star Cluster", "value": "{keyFromClusterChance}%" },
+                { "label": "From a meteor impact", "value": "{keyFromImpactChance}%" }
+              ]
+            },
+            {
+              "type": "warn",
+              "text": "If you lose it, you must farm clusters or get hit again. Lighting a Starward and opening the build preview both need it. There is no replacement."
+            }
+          ]
+        },
+        {
+          "id": "craft_core",
+          "title": "Crafting a Star Core",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A Star Core carries a star: its identity, owner, name and public/private flag all live in the placed block. Each core you place is one more destination on your network."
+            },
+            {
+              "type": "items",
+              "recipe": "starwardhearth:star_core"
+            },
+            {
+              "type": "text",
+              "text": "The materials above are computed from this server's recipe table, so modpacks that change the recipe are shown correctly. Place the core where you want to arrive."
+            }
+          ]
+        },
+        {
+          "id": "site",
+          "title": "Choosing a Site",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The column above the core must stay open to the sky: no full opaque block all the way up to build height. The three blocks directly above it must also be air, so a player can stand there."
+            },
+            {
+              "type": "text",
+              "text": "This is not decoration: it is the Stellar Dissonance check from chapter 5. If either the departure or the destination core fails it, the teleport counts as improper."
+            },
+            {
+              "type": "warn",
+              "text": "Burying a core in a tunnel, under a ceiling, or beneath leaves and roofs can leave every later teleport with a penalty. Look up before you place."
+            }
+          ]
+        },
+        {
+          "id": "preview_open",
+          "title": "Opening and Switching the Build Preview",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A Starward is a multiblock structure built around the core. Layouts vary by modpack, so the gold outlines in game are the reference."
+            },
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Hold the Star Key, sneak, and right-click the unlit Star Core: gold outlines mark the missing blocks." },
+                { "text": "Sneak-right-click the same core again to close the preview." },
+                { "text": "With the preview open, hold the key, sneak and scroll to switch between candidate recipes. You do not have to aim at the core; you can look down at your own feet." }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "The panel on the right shows the current recipe, its Starward level and how many parts are still missing; sneak to expand the material list. Only missing parts get outlines - blocks you already placed stay visible. Place or remove a block and the outlines and numbers update right away."
+            }
+          ]
+        },
+        {
+          "id": "preview_read",
+          "title": "Reading the Gold Outlines",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Four rules are enough:"
+            },
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "The outline is the only truth: change or remove structures in a modpack and the outlines follow." },
+                { "text": "Aim at an outlined cell to see a translucent ghost of what fits there; with several candidates it rotates every {ghostCycleSeconds} seconds." },
+                { "text": "Different Starward levels need different parts. You can keep scrolling even past a recipe that is already complete." },
+                { "text": "Watch the panel on the right: it reads like 'Build Preview 2/5' and 'Level 3 Starward · 8 left'; a finished layout shows 'complete', and sneaking expands the material list. On very large structures the outlines cover only part of it; the numbers and progress stay exact." }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "The examples here use the mod's own structures. If a modpack replaces them, the method is unchanged: trust the outlines, which always follow the real recipe of this world."
+            }
+          ]
+        },
+        {
+          "id": "activate",
+          "title": "Lighting It",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When the structure is complete, hold the Star Key and right-click the Star Core. The core lights up, the Starward starts running, and the star appears in the sky."
+            },
+            {
+              "type": "text",
+              "text": "To change a lit structure (different materials, a higher level), right-click the lit Star Core with the Star Key (standing or sneaking) - this unlocks the structure first, and the core and all its star details are kept. Modify the structure, then right-click the core with the Star Key to light it again."
+            },
+            {
+              "type": "text",
+              "text": "Whoever lights it for the first time automatically discovers it - you lit it, so of course you can see it. The owner is decided when the core is placed, not by who lights it."
+            },
+            {
+              "type": "warn",
+              "text": "If activation fails, the action bar says the Starward is incomplete and tells you to sneak-right-click the core with the Star Key to open the build preview. Do not keep clicking; look at what is missing."
+            }
+          ]
+        },
+        {
+          "id": "first_stargaze",
+          "title": "Your First Stargazing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Stand on the lit Star Core, tilt your view upward and right-click to enter stargazing: a virtual sky opens overhead and your own star is in it. Right-clicking the core under your feet works too. Sneak to exit (leaving the core, dying or changing dimension also exits)."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Maximum elevation", "value": "{maxElevationDeg}°" },
+                { "label": "Sky layers", "value": "{starfieldLayers}" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "There are two sky-dimension modes. The default single sky dimension puts every world's stars in one sky; hold right-click to zoom in (release to restore) instead of switching. Switch to multiple sky dimensions in the config to keep worlds separate: right-click cycles worlds with visible stars and Ctrl+right-click steps backward. In either mode, hold Ctrl (rebindable in Controls) to show every star name in the current sky once it is steady."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "icon": "minecraft:spyglass",
+      "title": "Using the Stars",
+      "sections": [
+        {
+          "id": "stargazing",
+          "title": "Stargazing Mode",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "There are two ways in: stand on the lit Star Core, tilt your view upward and right-click; or right-click the core under your feet. Whatever you are holding is not used up. Leave it by sneaking, stepping off the core, the core losing power, dying, or changing dimension."
+            },
+            {
+              "type": "text",
+              "text": "The sky you see is not the world sky: stars are layered, coloured per dimension, and twinkle. A private star you have not discovered is not shown - that is the visibility rule, not a bug."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Maximum elevation", "value": "{maxElevationDeg}°" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "While stargazing, left and right click belong to the sky: hold left to pick a star; in the multiple sky dimensions mode right-click cycles sky dimensions (Ctrl+right-click steps backward), while in the default single sky dimension mode holding right-click zooms in (release to restore); holding Ctrl shows all star names once the sky is steady. Sneak out first if you want to mine or eat."
+            },
+            {
+              "type": "note",
+              "text": "If star names feel choppy while holding Ctrl: HUD-throttling mods such as Gnetum cache StarwardHearth's HUD and refresh it only every few frames. StarwardHearth asks Gnetum not to cache its HUD by default; if it still stutters, turn off HUD caching for starwardhearth under Modded Elements (Post) in Gnetum's config (End key by default). To trade a little performance for caching, turn on \"Allow Gnetum to Cache StarwardHearth HUD\" under Stargazing in the config screen (star names will become choppier)."
+            }
+          ]
+        },
+        {
+          "id": "teleport",
+          "title": "Selecting a Star and Travelling",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "There is no button. Look up, put the crosshair on the star, hold left-click until the progress completes, then release. The destination chunk is prepared and the landing spot is chosen before you move, so you do not fall through the world."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Hold time", "value": "{holdSeconds} s" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "You arrive on the target core (if its column is blocked you are placed nearby). A proper teleport costs nothing; an improper one is chapter 5."
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "title": "Ignoring and Removing Stars",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "While stargazing, put the crosshair on a star and press I (rebindable in Controls) to ignore it: the star dims, gets a \"(ignored)\" tag after its name, stays visible, and no longer teleports when you hold left-click. With the crosshair on it, press I again to stop ignoring it."
+            },
+            {
+              "type": "text",
+              "text": "With the crosshair on an ignored star, hold left-click until the progress completes: the action bar says \"Hold again to remove this star from your sky\". Release, then hold left-click on the same star again within 5 seconds to remove it from your sky: it is gone, and you cannot travel to it."
+            },
+            {
+              "type": "text",
+              "text": "To bring it back, leave stargazing and right-click that star's core. You can also type /starwardhearth ignore list in chat to see ignored and removed stars, then /starwardhearth ignore restore <index> to restore one."
+            },
+            {
+              "type": "note",
+              "text": "Ignoring and removing only change your own sky: the core keeps working and other players' skies are untouched. A star you have ignored or removed cannot be reached with the Stargazing Mirror either."
+            }
+          ]
+        },
+        {
+          "id": "prune",
+          "title": "Pruning Dead Stars",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A dead star can still hang in the sky: its record remains, but the core at that spot is gone. An admin can type /starwardhearth prune list in chat to see how many dead stars there are right now (count only, nothing is deleted), then /starwardhearth prune to delete them."
+            },
+            {
+              "type": "text",
+              "text": "Only loaded dimensions are checked. If the command says some dimensions were skipped, enter that dimension and run it again."
+            },
+            {
+              "type": "note",
+              "text": "Pruning is permanent: the dead stars disappear from every player's sky. A new core must be placed and lit to register again. To hide a star only from yourself, use Ignoring and Removing Stars above."
+            }
+          ]
+        },
+        {
+          "id": "mirror",
+          "title": "Stargazing Mirror",
+          "blocks": [
+            {
+              "type": "items",
+              "items": ["stargazing_mirror"]
+            },
+            {
+              "type": "text",
+              "text": "The Stargazing Mirror is a Starward you can carry: bind it to a core and you no longer need to walk back to that core - hold right-click to charge and you are there."
+            },
+            {
+              "type": "items",
+              "recipe": "starwardhearth:stargazing_mirror"
+            },
+            {
+              "type": "text",
+              "text": "Sneak and right-click a lit core to bind it. You can only bind a core you can see: a private one you have not discovered is refused. Without sneaking, hold right-click to charge; release early and nothing happens. Right-clicking a lit core still enters stargazing, so aim away from it when you want to travel."
+            },
+            {
+              "type": "text",
+              "text": "Every teleport spends charge, and an empty mirror cannot travel. Recharge it in a crafting table: one mirror and Star Dust in the other slots - the more dust, the more charges, and only the dust needed for the restored layers is spent. A freshly crafted mirror is full."
+            },
+            {
+              "type": "note",
+              "text": "Binding stores the star, not a location: move the core and the mirror follows. Break the core, unlight it, or mute/remove the star yourself and the mirror will not take you. Standing on the target core does not teleport you again and costs no charge."
+            },
+            {
+              "type": "warn",
+              "text": "Mirror travel goes through the same open-sky check, and only the destination core counts (you were not standing on one). A destination that is not open to the sky, or has its three blocks above blocked, still causes Stellar Dissonance (the server can turn that check off). Cross-dimension travel, cooldown and whether an empty mirror shatters are up to the server."
+            }
+          ]
+        },
+        {
+          "id": "rename",
+          "title": "Renaming a Star",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "With an empty hand, sneak and right-click the core to open the rename screen. Submitting an empty or unchanged name keeps the old one, so the default 'X's Starward' is not made permanent. Renaming is not available while stargazing."
+            },
+            {
+              "type": "text",
+              "text": "The same screen has a Public checkbox, covered under Public and Private. A name only affects display, not who can use the star - visibility is decided by public/private and by discovery."
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "title": "Public and Private",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Activation defaults to private: only the owner and players who discovered it can see and use it. Ticking Public opens it to everyone; unticking returns it to private."
+            },
+            {
+              "type": "note",
+              "text": "After turning private again, players who already discovered it still see it. Discovery is permanent and one-way; the owner changing visibility never removes it."
+            }
+          ]
+        },
+        {
+          "id": "discover",
+          "title": "Discovering Someone Else's Star",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Right-click a non-public core to discover it: the star appears in your sky permanently. Empty-handed, holding something, sneaking, or standing on the core all work."
+            },
+            {
+              "type": "text",
+              "text": "Your own stars and public stars need no discovery. Whoever lights a Starward on your core also counts as having discovered it - lighting and discovering are the same act."
+            },
+            {
+              "type": "note",
+              "text": "Once discovered, your entry survives renaming, moving, and public/private changes, as long as it is the same star identity."
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "Moving a Star",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Break the core with a Silk Touch tool and it drops a core carrying the star: identity, custom name and public/private travel with the item. Rebuild and light it elsewhere and it is the same star - other players' discoveries still work."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "With Silk Touch", "value": "same star; owner changes" },
+                { "label": "Without Silk Touch", "value": "a blank core" },
+                { "label": "Never lit", "value": "a plain core" }
+              ]
+            },
+            {
+              "type": "warn",
+              "text": "Level does not travel with the item: it is defined by the structure and recomputed when relit. A lower level after a move is normal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astrolabe",
+      "icon": "astrolabe",
+      "title": "The Astrolabe",
+      "sections": [
+        {
+          "id": "craft_astrolabe",
+          "title": "Crafting an Astrolabe",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The Astrolabe is an observation device: it gives you coordinates and distances, it does not teleport. Getting there is still the job of stars and Guiding Stars."
+            },
+            {
+              "type": "items",
+              "recipe": "starwardhearth:astrolabe"
+            },
+            {
+              "type": "text",
+              "text": "It is a non-full block (a three-legged stand) you can stand on. Place it near a lit Starward - the next section explains why."
+            }
+          ]
+        },
+        {
+          "id": "borrow_level",
+          "title": "It Borrows a Starward's Level",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The Astrolabe has no level of its own. On right-click it looks for a nearby lit Starward, borrows that level to compute the search radius, and uses your own visibility of that Starward. With no lit Starward nearby, it cannot search."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Sense range", "value": "{astrolabeRange} blocks" },
+                { "label": "Level 1 radius", "value": "{r1} blocks" },
+                { "label": "Level 2 radius", "value": "{r2} blocks" },
+                { "label": "Level 3 radius", "value": "{r3} blocks" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Only Starwards have levels; a Star Core does not. The Astrolabe just borrows the level of a nearby Starward."
+            }
+          ]
+        },
+        {
+          "id": "search_structure",
+          "title": "Searching for Structures",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Right-click the Astrolabe. Pick a target in the left column (strongholds, villages, other mods' structures all appear), press Start, and the bottom bar shows progress and an estimated time. Results are coordinates and distance only; nothing teleports you."
+            },
+            {
+              "type": "text",
+              "text": "The search splits the area into small circles and spends a fixed slice of each tick on it, so it can run for minutes without lagging the server. Closing the screen does not cancel it."
+            },
+            {
+              "type": "note",
+              "text": "Radius comes from the borrowed Starward level. Build a higher level Starward if you need to search farther."
+            }
+          ]
+        },
+        {
+          "id": "search_biome",
+          "title": "Searching for Biomes",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Switch to biome mode to locate a biome. It shares the same records and sharing rules as structure search."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Sampling step", "value": "{biomeSamplingInterval} blocks" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "'Nearest' in biome mode means the nearest sample point; the error is the sampling step. Biomes are contiguous, so hits closer than the minimum separation are treated as the same patch and skipped."
+            },
+            {
+              "type": "note",
+              "text": "There are two sampling heights: Current samples only the Astrolabe's own Y (cheapest; put the Astrolabe in a cave to find cave biomes), while Full scans the whole build height so no biome is out of reach."
+            }
+          ]
+        },
+        {
+          "id": "discoveries",
+          "title": "Discoveries",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Every located target is written into your discoveries: later searches skip it and the right column keeps its coordinate history. Discoveries are per player by default; a server can make them server-wide."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Discovery scope", "value": "{sharedDiscoveries}" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "This kind of discovery is not the same as discovering a Star Core: one records structures/biomes, the other records other players' stars. They are separate data sets."
+            }
+          ]
+        },
+        {
+          "id": "guiding",
+          "title": "Setting a Guiding Star",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Select a discovered coordinate in the right column and press Set Guiding Star. It is not a block and not a Star Core - just one observation target of yours. One per player; a new one replaces the old."
+            },
+            {
+              "type": "text",
+              "text": "In stargazing the Guiding Star is the larger, faster-twinkling star in its own colour (white by default). Selecting and holding to travel works exactly like a normal star."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Guiding Star", "value": "{guidingEnabled}" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "The server only accepts coordinates that really are in your discoveries; anything else is refused."
+            }
+          ]
+        },
+        {
+          "id": "landing",
+          "title": "Landing: Ground or Sky",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When you create a Guiding Star you pick how to land. The choice is stored in that Guiding Star's own record, not in a global switch."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Ground", "value": "instant, no fall damage" },
+                { "label": "Sky", "value": "fall in Meteor Form" },
+                { "label": "Sky height", "value": "{skyHeight} blocks up" },
+                { "label": "Sky spread", "value": "+/-{horizontalSpread} blocks" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Changing the landing mode no longer matches the current Guiding Star, so Set Guiding Star lights up again: press it to re-apply the new mode to the same star."
+            }
+          ]
+        },
+        {
+          "id": "glide",
+          "title": "Nebula Glide",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Falling from the sky grants Nebula Glide: your fall speed is capped so you can enjoy the view and pick a landing spot. Landing or entering water ends it."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Fall speed cap", "value": "{glideFallSpeed} blocks/tick" },
+                { "label": "Maximum duration", "value": "{glideSeconds} s" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Sneak to end the form early and keep falling normally; that one landing is immune to fall damage."
+            },
+            {
+              "type": "warn",
+              "text": "The immunity only covers that landing, not all future falls. Ending and re-entering the form mid-air does not grant it again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meteor",
+      "icon": "fallen_star_cluster",
+      "title": "Meteors",
+      "disabledBy": "meteor",
+      "sections": [
+        {
+          "id": "when",
+          "title": "When They Come",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Meteors are not on demand. They need all five: the master switch on, the dimension in the rule table, the time window open, the roll successful, and the dimension's cooldown finished."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Time window", "value": "{windowStart} ~ {windowEnd}" },
+                { "label": "Minimum cooldown", "value": "{cooldown} s" },
+                { "label": "Meteors", "value": "{meteorEnabled}" }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Dimensions not in the rule table never have meteors. The Nether and the End share the Overworld's time, so letting them see meteors during their day requires an all-day window from the server owner."
+            },
+            {
+              "type": "note",
+              "text": "The time window is a day-time tick range, by default the vanilla night. The clock times shown here are converted for readability."
+            }
+          ]
+        },
+        {
+          "id": "cluster",
+          "title": "Fallen Star Clusters",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A meteor that hits the ground may leave a Fallen Star Cluster: a few low, broad crystals of glowing amber growing out of the ground, clustered unevenly, their edges catching the light. It breaks in one punch, like flowers or torches."
+            },
+            {
+              "type": "items",
+              "items": ["fallen_star_cluster"]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Chance to form a cluster", "value": "{clusterChance}%" },
+                { "label": "Dust per cluster", "value": "{dustMin}~{dustMax}" },
+                { "label": "Extra Star Key", "value": "{keyFromClusterChance}%" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Clusters block no light, spawn nothing, and cannot be pushed by pistons. They only grow on solid tops; where they cannot, the meteor drops dust directly. Star motes drift around them from time to time."
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "title": "The Three Sources",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "All materials come from meteors, through exactly three routes:"
+            },
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Meteor lands without forming a cluster: drops dust." },
+                { "text": "Meteor hits a player: a little damage, dust, and a chance of a Star Key." },
+                { "text": "Meteor forms a cluster: break it for dust and a chance of a Star Key." }
+              ]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Key from a cluster", "value": "{keyFromClusterChance}%" },
+                { "label": "Key from an impact", "value": "{keyFromImpactChance}%" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "A meteor can hit you directly: that is a material source, not just bad luck. Check the ground for dust and a key afterwards."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dissonance",
+      "icon": "minecraft:pointed_dripstone",
+      "title": "Stellar Dissonance",
+      "sections": [
+        {
+          "id": "irregular",
+          "title": "What Counts as Improper",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A teleport is judged only by its two Star Cores. From the core all the way up to build height there must be no full opaque block (this is 'open sky'), and the three blocks directly above must be air (standing space)."
+            },
+            {
+              "type": "text",
+              "text": "Both ends are checked; if either fails, the teleport is improper. Glass, leaves, slabs and water do not count as blocking - their light-blocking level is too low and you can stand under them and see the sky."
+            },
+            {
+              "type": "note",
+              "text": "Only the column above the core matters. Mountains or roofs next to it are irrelevant as long as the column itself is open."
+            }
+          ]
+        },
+        {
+          "id": "consequence",
+          "title": "The Consequence",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An improper teleport applies Stellar Dissonance: you gain Dissonance Afterglow and the 'Sleeping Among Stars' advancement. The afterglow stacks, costing more health at higher levels, and meteor strikes hurt more while it lasts. You may also get Gravity Disorder (off by default; a server can enable it)."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Stellar Dissonance", "value": "{dissonanceEnabled}" },
+                { "label": "Gravity Disorder lasts", "value": "{gravitySeconds} s (0 = off)" },
+                { "label": "Dissonance Afterglow base health cost", "value": "{healthCostPercent}% (default 10)" },
+                { "label": "Optional weakness", "value": "{weaknessSeconds} s (default 0)" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Gravity Disorder is off by default; a server can enable it in its config. While it lasts, your gravity randomly becomes lighter or heavier, rolling a fresh value each time."
+            }
+          ]
+        },
+        {
+          "id": "avoid",
+          "title": "How to Avoid It",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Give every core an open well: three air blocks above it and no full block in the column. A proper teleport costs nothing - no damage, no effect, no advancement."
+            },
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Look up before placing: no ceiling, canopy or snow layer above." },
+                { "text": "When building a roof, leave a skylight over the core or move it into the yard." },
+                { "text": "After moving a core, recheck the column at the new spot." }
+              ]
+            },
+            {
+              "type": "warn",
+              "text": "Glass, leaves, slabs and water do not count as blocking - daylight still reaches through and you can stand under them and see the sky. Only full opaque blocks make a column improper."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "icon": "minecraft:beacon",
+      "file": "domain"
+    },
+    {
+      "id": "flavor",
+      "icon": "flavor_crystal",
+      "file": "flavor"
+    },
+        {
+      "id": "glossary",
+      "icon": "minecraft:book",
+      "file": "glossary"
+    },
+    {
+      "id": "faq",
+      "icon": "minecraft:knowledge_book",
+      "title": "Common Questions",
+      "sections": [
+        {
+          "id": "core_no_reaction",
+          "title": "Right-clicking the core does nothing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Rule out four things in order: are you holding the Star Key; is the structure unfinished; is the Starward actually lit; and is it someone else's private star (right-click is then treated as discovery - it only records the star, it opens nothing)."
+            },
+            {
+              "type": "text",
+              "text": "If all you wanted was to discover it: an action bar saying it is already recorded, or no error at all, means it worked. Look up in stargazing mode to see it."
+            },
+            {
+              "type": "note",
+              "text": "You do not have to right-click the core to start stargazing: stand on it, tilt your view upward and right-click."
+            }
+          ]
+        },
+        {
+          "id": "activate_failed",
+          "title": "Activation fails",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When the action bar says the Starward is incomplete, stop clicking. Hold the Star Key, sneak and right-click the core to open the build preview: gold outlines show the missing cells, and aiming at one shows what fits there."
+            },
+            {
+              "type": "text",
+              "text": "If the preview itself will not open, check that the key is in your main hand, that you are sneaking, and that it really is a Star Key."
+            }
+          ]
+        },
+        {
+          "id": "star_invisible",
+          "title": "My star is missing from the sky",
+          "blocks": [
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Is the Starward lit? An unlit or broken structure means the core does not work." },
+                { "text": "Check the sky-dimension mode: the default single sky dimension shows every visible world's stars together; in the multiple sky dimensions mode, right-click cycles only worlds that really have stars." },
+                { "text": "Is it private, and you are neither the owner nor a discoverer? Then you cannot see it - right-click to discover it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "how_teleport",
+          "title": "How do I teleport",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "There is no button. Stand on a lit core, enter stargazing, aim at the star, hold left-click until the progress fills, then release."
+            },
+            {
+              "type": "note",
+              "text": "While holding, the FOV narrows and the selected star dims. Releasing cancels."
+            }
+          ]
+        },
+        {
+          "id": "mirror_stuck",
+          "title": "The Mirror Will Not Take Me",
+          "blocks": [
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Bound yet? Only sneak-right-clicking a lit core binds it." },
+                { "text": "Any charge left? An empty mirror tells you to recharge it - put the mirror and Star Dust in a crafting table." },
+                { "text": "Is the target still there? A broken or unlit core, or a star you muted/removed, stops the mirror working." },
+                { "text": "Just used it? The cooldown has to finish first." }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Standing on the target core does not teleport you again, and costs no charge."
+            }
+          ]
+        },
+        {
+          "id": "negative_after",
+          "title": "A teleport gave me a debuff",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "That is Stellar Dissonance: the departure or destination core failed the open-sky check, or something blocked the three blocks above it. See chapter 5 and leave the core an open well."
+            },
+            {
+              "type": "text",
+              "text": "When both ends are proper, there is no effect and no damage. Guiding Star travel never applies the penalty - it is not a Star Core and has no proper/improper distinction."
+            }
+          ]
+        },
+        {
+          "id": "astrolabe_stuck",
+          "title": "The Astrolabe will not search",
+          "blocks": [
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "No lit Starward nearby: without one it cannot borrow a level, so it cannot search." },
+                { "text": "Radius too small: use a higher level Starward, or move the Astrolabe closer." },
+                { "text": "Searching is disabled by the server owner." }
+              ]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Astrolabe search", "value": "{searchEnabled}" },
+                { "label": "Sense range", "value": "{astrolabeRange} blocks" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "key_lost",
+          "title": "I lost my key",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The Star Key has no recipe, so farm the meteor chain again: break clusters, or let a meteor hit you. Clusters drop it {keyFromClusterChance}% of the time; impacts drop it {keyFromImpactChance}% of the time."
+            },
+            {
+              "type": "warn",
+              "text": "Do not use the key to test whether a structure is complete - it is not consumed when the structure is wrong, but lava or another player can still take it."
+            }
+          ]
+        },
+        {
+          "id": "book_lost",
+          "title": "I lost this book",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Craft it from 1 book + 1 Fallen Star Dust. Dust comes from meteors, so you can always get another."
+            },
+            {
+              "type": "note",
+              "text": "On your first login, a server with auto-give enabled quietly places a book in your inventory if you have none. After that, losing it means crafting a new one."
+            }
+          ]
+        },
+        {
+          "id": "domain_off",
+          "title": "My domain does nothing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Check four things in order: is the Starward level 2 or higher (level 1 has no domain at all); is that star's \"star domain\" checkbox cleared; is the server's domain switch off; and — have you simply walked out of it? The domain only covers its range, and leaving it ends the protection."
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Lowest level with a domain", "value": "Level {domainMinLevel}" },
+                { "label": "Star domain feature", "value": "{domainEnabled}" },
+                { "label": "Fall protection", "value": "{domainFallDamage}" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "Flavors can stretch or shrink a domain, or switch a protection off. For this core's real numbers right now: aim at it and read the summary while standing."
+            }
+          ]
+        },
+        {
+          "id": "flavor_dead",
+          "title": "Dropping an item did nothing",
+          "blocks": [
+            {
+              "type": "steps",
+              "steps": [
+                { "text": "Make sure you dropped it onto the core: landing on the top face, or passing over the core on the way down, is what counts. Drop it wide and it is just a dropped item." },
+                { "text": "Check the item tooltip for \"Usable as a flavor material:\" — no line means it is not a material." },
+                { "text": "It may already be maxed out, or the core may hold as many kinds as it can (kind limit: {flavorMaxKinds}); then nothing is consumed and you only get an action-bar note." },
+                { "text": "If the server enables owner-only flavor edits, only the core's owner can attach, strip or re-apply." }
+              ]
+            },
+            {
+              "type": "kv",
+              "rows": [
+                { "label": "Flavor feature", "value": "{flavorEnabled}" },
+                { "label": "Owner-only flavor edits", "value": "{flavorOwnerOnly}" }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "If the flavor master switch is off, items still attach — they just produce no effects."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": {
+    "zh_cn": "测试·进出领域的代价",
+    "en_us": "Test: Domain Gate"
+  },
+  "icon": "minecraft:slime_ball",
+  "ingredient": [
+    "minecraft:slime_ball"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_entry_toll",
+      "text": {
+        "zh_cn": "进入领域消耗 1 点饥饿与 1 级经验，并给予 10 秒缓慢",
+        "en_us": "Entering costs 1 hunger + 1 XP level and applies 10s Slowness"
+      },
+      "polarity": "negative",
+      "hunger": 1,
+      "experience": 1,
+      "effect": "minecraft:slowness",
+      "duration_ticks": 200
+    },
+    {
+      "type": "domain_leave_penalty",
+      "text": {
+        "zh_cn": "离开领域获得 60 秒虚弱，并扣 1 级经验",
+        "en_us": "Leaving applies 60s Weakness and costs 1 XP level"
+      },
+      "polarity": "negative",
+      "effect": "minecraft:weakness",
+      "duration_ticks": 1200,
+      "experience": 1
+    }
+  ]
+}

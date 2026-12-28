@@ -1,0 +1,49 @@
+{
+  "name": {
+    "zh_cn": "测试·玩家数值倍率",
+    "en_us": "Test: Player Rates"
+  },
+  "icon": "minecraft:iron_ingot",
+  "ingredient": [
+    "minecraft:iron_ingot"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "domain_damage",
+      "text": {
+        "zh_cn": "领域内受到的伤害 ×1.5（每级乘方）",
+        "en_us": "Take ×1.5 damage in the domain (compounds per level)"
+      },
+      "polarity": "negative",
+      "multiplier": 1.5
+    },
+    {
+      "type": "domain_knockback",
+      "text": {
+        "zh_cn": "领域内被击退 ×0.5（每级乘方）",
+        "en_us": "Knockback ×0.5 in the domain (compounds per level)"
+      },
+      "polarity": "positive",
+      "multiplier": 0.5
+    },
+    {
+      "type": "domain_mine_speed",
+      "text": {
+        "zh_cn": "领域内挖掘速度 ×2（每级乘方）",
+        "en_us": "Mining speed ×2 in the domain (compounds per level)"
+      },
+      "polarity": "positive",
+      "multiplier": 2.0
+    },
+    {
+      "type": "domain_exp",
+      "text": {
+        "zh_cn": "领域内获得经验 ×2（每级乘方）",
+        "en_us": "XP gain ×2 in the domain (compounds per level)"
+      },
+      "polarity": "positive",
+      "multiplier": 2.0
+    }
+  ]
+}

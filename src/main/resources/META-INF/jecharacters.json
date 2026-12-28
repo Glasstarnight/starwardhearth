@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contains": [
+    "com.glasstarnight.starwardhearth.client.AstrolabeCatalog:filter(Ljava/util/List;Ljava/lang/String;Ljava/util/function/Function;)Ljava/util/List;",
+    "com.glasstarnight.starwardhearth.client.config.ActivationDimensionScreen:matchesSearch(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/String;)Z",
+    "com.glasstarnight.starwardhearth.client.config.DimensionColorScreen:matchesSearch(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/String;)Z",
+    "com.glasstarnight.starwardhearth.client.config.BiomePickerScreen:matchesBiome(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/String;)Z"
+  ]
+}

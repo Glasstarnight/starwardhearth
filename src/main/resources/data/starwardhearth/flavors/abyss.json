@@ -1,0 +1,57 @@
+{
+  "name": {
+    "zh_cn": "潜渊",
+    "en_us": "Abyss"
+  },
+  "color": "#2E6F9E",
+  "icon": "minecraft:heart_of_the_sea",
+  "ingredient": [
+    "minecraft:heart_of_the_sea"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_breath",
+      "text": {
+        "zh_cn": "领域内氧气保持满值",
+        "en_us": "Air stays full in the domain"
+      },
+      "polarity": "positive",
+      "air": 300
+    },
+    {
+      "type": "domain_fall_damage",
+      "text": {
+        "zh_cn": "领域内不再免疫坠落伤害",
+        "en_us": "No fall immunity in the domain"
+      },
+      "value": false
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时升起一串气泡",
+        "en_us": "Bubbles rise when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:bubble",
+      "count": 10,
+      "radius": 1.2,
+      "height": 0.6,
+      "speed": 0.02,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声低沉水响",
+        "en_us": "A low watery chime when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:block.amethyst_cluster.place",
+      "volume": 0.7,
+      "pitch": 0.6,
+      "trigger": "attach"
+    }
+  ]
+}

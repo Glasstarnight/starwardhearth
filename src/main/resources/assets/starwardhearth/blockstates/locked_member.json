@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "starwardhearth:block/locked_member" }
+  }
+}

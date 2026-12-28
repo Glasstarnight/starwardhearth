@@ -1,0 +1,254 @@
+{
+  "id": "flavor",
+  "icon": "flavor_crystal",
+  "disabledBy": "flavor",
+  "title": {
+    "zh_cn": "风味星核",
+    "en_us": "Flavor Cores"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": {
+        "zh_cn": "风味是什么",
+        "en_us": "What a flavor is"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "风味是一组贴在星核上的属性，会改变这颗星周围的东西：领域的规矩与范围、传送时算不算露天、占星仪搜索范围、星核被破坏时掉什么。\n\n每种风味都同时带好处与代价。",
+            "en_us": "A flavor is a set of properties attached to a core. It changes what happens around that star: domain rules and size, whether travel counts as under open sky, how far the Astrolabe can search, what a broken core drops.\n\nEvery flavor carries both a benefit and a cost."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "风味没有单独的界面，也不占右键：附加、取下、贴回都是把物品丢到星核上。",
+            "en_us": "Flavors have no separate screen and take no right-clicks: attaching, washing off and re-applying are all done by dropping items onto the core."
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "风味由数据包定义。书末的「风味图鉴」列出这台服务器此刻加载的全部风味。",
+            "en_us": "Flavors are defined by the data pack. The Flavor Codex at the back of this book lists every flavor this server has loaded right now."
+          }
+        }
+      ]
+    },
+    {
+      "id": "attach",
+      "title": {
+        "zh_cn": "附加：把材料丢到星核上",
+        "en_us": "Attaching: drop a material on the core"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "站在星核上或旁边，把材料对准星核丢出去（默认 Q 键）。落在星核顶面、或者下落途中经过星核上方，就会附加；丢偏了只是普通掉落物。",
+            "en_us": "Stand on or beside the core and drop the material onto it (Q by default). It attaches if it lands on the top face or passes over the core on the way down; dropped wide, it is just an item on the ground."
+          }
+        },
+        {
+          "type": "steps",
+          "steps": [
+            {
+              "text": {
+                "zh_cn": "先确认是材料：物品 tooltip 会写「可作为风味材料：」，并列出它带来的效果。",
+                "en_us": "Confirm it is a material: the item tooltip says \"Usable as a flavor material:\" and lists what it does."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "一件材料同时命中多种风味时，全部附加。",
+                "en_us": "If one material matches several flavors, all of them are attached."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "重复丢同一种材料 = 升 1 级。",
+                "en_us": "Dropping the same material again adds 1 level."
+              }
+            }
+          ]
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "单颗星核的风味种类上限", "en_us": "Kinds of flavor per core" },
+              "value": { "zh_cn": "{flavorMaxKinds}", "en_us": "{flavorMaxKinds}" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "Ctrl+Q 丢一整组时，按「可升的级数」一次升到位，只吃用到的数量。已满级或种类已满时一个都不吃，只给动作栏提示。",
+            "en_us": "Dropping a whole stack with Ctrl+Q levels it up as far as possible in one go, consuming only what the levels needed. If it is maxed or the core holds its maximum kinds, nothing is consumed and you get an action-bar note."
+          }
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "title": {
+        "zh_cn": "等级与上限",
+        "en_us": "Levels and limits"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "同一种风味可以在同一颗星核上叠加等级。等级越高效果越强，上限写在该风味自己的定义里；好处与代价一起放大。",
+            "en_us": "The same flavor can stack levels on one core. Higher levels are stronger, capped by that flavor's own definition; benefits and costs scale together."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "例：「探索」的搜索范围每级 ×1.2，3 级约 ×1.73；代价也一起涨——每次搜索消耗的经验每级 +1 级（3 级时每次 3 级）。",
+            "en_us": "Example: \"Exploration\" widens the Astrolabe search by ×1.2 per level (about ×1.73 at level 3), and its cost grows too: each search costs 1 experience level per level of the flavor, so 3 levels means 3 experience levels each time."
+          }
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "单颗星核的风味种类上限", "en_us": "Kinds of flavor per core" },
+              "value": { "zh_cn": "{flavorMaxKinds}", "en_us": "{flavorMaxKinds}" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "种类上限 = 这颗星核能同时挂几种不同风味（由服务器设置）；等级上限写在每种风味自己的定义里。",
+            "en_us": "The kind limit is how many different flavors one core can hold (set by the server); the level cap is written into each flavor's own definition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "detach",
+      "title": {
+        "zh_cn": "取下与贴回",
+        "en_us": "Washing off and putting back"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "合成一瓶褪星露，丢到星核上方：剥掉「最后附加」的 1 级风味，并弹出 1 枚风味结晶。",
+            "en_us": "Craft a bottle of Flavor Dew and drop it on the core: it strips 1 level of the most recently attached flavor and pops out a Flavor Crystal."
+          }
+        },
+        {
+          "type": "items",
+          "items": ["flavor_dew", "flavor_crystal"],
+          "labels": true
+        },
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "结晶丢回星核上方，该风味回来 1 级。同一种风味的结晶堆叠，整组丢可一次升多级。",
+            "en_us": "Drop the crystal back on the core and that flavor returns 1 level. Crystals of one flavor stack, so a whole stack can restore several levels at once."
+          }
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "一瓶褪星露", "en_us": "One bottle of Flavor Dew" },
+              "value": { "zh_cn": "剥下最后附加的 1 级，弹 1 枚结晶", "en_us": "Strips 1 level of the latest flavor, pops 1 crystal" }
+            },
+            {
+              "label": { "zh_cn": "Ctrl+Q 整组丢", "en_us": "Ctrl+Q a full stack" },
+              "value": { "zh_cn": "按步连剥", "en_us": "Strips step by step" }
+            },
+            {
+              "label": { "zh_cn": "一枚风味结晶", "en_us": "One Flavor Crystal" },
+              "value": { "zh_cn": "贴回该风味 1 级", "en_us": "Restores 1 level of that flavor" }
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "text": {
+            "zh_cn": "只能剥「最后附加」的那一层，也没有重排的办法。附加顺序由你决定，取下按倒序进行。",
+            "en_us": "Only the most recently attached layer can be stripped, and there is no way to reorder. You choose the attach order; removal runs in reverse."
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "取下与贴回不受风味总开关限制。服务器关掉玩法后，仍然可以洗下来。",
+            "en_us": "Washing off and putting back ignore the flavor master switch. Even with the feature disabled, flavors can still be stripped."
+          }
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": {
+        "zh_cn": "查看与开关",
+        "en_us": "Reading and disabling"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "准星指向星核就会弹出信息框，分两层：",
+            "en_us": "Point your crosshair at a core and an info box appears, in two layers:"
+          }
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "站立", "en_us": "Standing" },
+              "value": { "zh_cn": "净结果：实际范围与倍率、规矩的最终值、全部附加项", "en_us": "Summary: real size and multipliers, final rule values, every extra" }
+            },
+            {
+              "label": { "zh_cn": "蹲下", "en_us": "Sneaking" },
+              "value": { "zh_cn": "逐条明细：每种风味、等级、每一条效果", "en_us": "Details: each flavor, its level, every effect line" }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "明细里正面为绿色、负面为红色；被前面风味覆盖的那一条加删除线——三条领域规矩按先到先得合并，先贴的说了算。\n\n星核物品的 tooltip 列出已附加风味；任意物品的 tooltip 说明它能当哪些风味的材料。",
+            "en_us": "In the details, benefits are green and costs red; a line overridden by an earlier flavor is struck through — the three domain rules merge first-come-first-served, and the earlier attachment wins.\n\nA core item's tooltip lists its attached flavors; any item's tooltip tells you which flavors it can be a material for."
+          }
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "风味玩法", "en_us": "Flavor feature" },
+              "value": { "zh_cn": "{flavorEnabled}", "en_us": "{flavorEnabled}" }
+            },
+            {
+              "label": { "zh_cn": "星核悬停框（你本机的设置）", "en_us": "Core info box (your own setting)" },
+              "value": { "zh_cn": "{flavorHudEnabled}", "en_us": "{flavorHudEnabled}" }
+            },
+            {
+              "label": { "zh_cn": "风味操作仅限拥有者", "en_us": "Owner-only flavor edits" },
+              "value": { "zh_cn": "{flavorOwnerOnly}", "en_us": "{flavorOwnerOnly}" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "服务端 reload 风味数据后，走近星核刷新显示。",
+            "en_us": "After the server reloads flavor data, step closer to the core to refresh its display."
+          }
+        }
+      ]
+    }
+  ]
+}

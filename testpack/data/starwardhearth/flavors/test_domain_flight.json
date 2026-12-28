@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh_cn": "测试·领域飞行",
+    "en_us": "Test: Domain Flight"
+  },
+  "icon": "minecraft:feather",
+  "ingredient": [
+    "minecraft:feather"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_flight",
+      "text": {
+        "zh_cn": "领域内允许创造飞行（双击空格起飞）",
+        "en_us": "Flight is allowed in the domain"
+      },
+      "polarity": "positive",
+      "value": true
+    }
+  ]
+}

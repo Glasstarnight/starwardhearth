@@ -1,0 +1,47 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+run-data
+run-gametest
+logs
+libs
+drawing
+dsh-image-gen
+.workbuddy
+*.drawai
+.drawai-cache
+.ai-test
+
+# Files from Forge MDK
+forge*changelog.txt
+
+
+
+#debug
+star_altar_debug_*.json
+
+# 本地设计笔记，不入库（保留在本地磁盘）
+/Projectdocx/ProjectNote.md.bak
+
+# 本地临时产物
+.out/
+*.args

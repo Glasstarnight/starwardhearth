@@ -1,0 +1,34 @@
+{
+  "name": {
+    "zh_cn": "悠然",
+    "en_us": "Serenity"
+  },
+  "color": "#7CB342",
+  "icon": "minecraft:cod",
+  "ingredient": [
+    {
+      "tag": "minecraft:fishes"
+    }
+  ],
+  "max_level": 5,
+  "effects": [
+    {
+      "type": "domain_luck",
+      "text": {
+        "zh_cn": "领域内幸运 +2（每级线性）",
+        "en_us": "Luck +2 in the domain (scales linearly)"
+      },
+      "polarity": "positive",
+      "amount": 2
+    },
+    {
+      "type": "domain_armor",
+      "text": {
+        "zh_cn": "领域内护甲 -2（每级线性）",
+        "en_us": "Armor -2 in the domain (scales linearly)"
+      },
+      "polarity": "negative",
+      "amount": -2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:star_dust"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.root.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.root.desc"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/end.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

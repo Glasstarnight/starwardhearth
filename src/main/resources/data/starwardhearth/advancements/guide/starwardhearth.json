@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:star_core"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.finale.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.finale.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/guiding",
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

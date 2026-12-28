@@ -1,0 +1,25 @@
+{
+  "name": {
+    "zh_cn": "测试·领域刷怪白名单",
+    "en_us": "Test: Domain Mob Whitelist"
+  },
+  "icon": "minecraft:bone",
+  "ingredient": [
+    "minecraft:bone"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_mob",
+      "text": {
+        "zh_cn": "领域内只生成怪物，其它生物一律不刷",
+        "en_us": "Only monsters spawn in the domain"
+      },
+      "polarity": "negative",
+      "only": true,
+      "categories": [
+        "monster"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:resonance_dust"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.starry_echo.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.starry_echo.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/dissonance",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

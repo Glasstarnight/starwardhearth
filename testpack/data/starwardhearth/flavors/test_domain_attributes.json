@@ -1,0 +1,40 @@
+{
+  "name": {
+    "zh_cn": "测试·领域属性",
+    "en_us": "Test: Domain Attributes"
+  },
+  "icon": "minecraft:rabbit_foot",
+  "ingredient": [
+    "minecraft:rabbit_foot"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "domain_speed",
+      "text": {
+        "zh_cn": "领域内移动速度 ×1.2（每级乘方）",
+        "en_us": "Movement speed ×1.2 in the domain (compounds per level)"
+      },
+      "polarity": "positive",
+      "multiplier": 1.2
+    },
+    {
+      "type": "domain_armor",
+      "text": {
+        "zh_cn": "领域内护甲 +4（按等级线性）",
+        "en_us": "Armor +4 in the domain (scales linearly)"
+      },
+      "polarity": "positive",
+      "amount": 4
+    },
+    {
+      "type": "domain_luck",
+      "text": {
+        "zh_cn": "领域内幸运 +2（按等级线性）",
+        "en_us": "Luck +2 in the domain (scales linearly)"
+      },
+      "polarity": "positive",
+      "amount": 2
+    }
+  ]
+}

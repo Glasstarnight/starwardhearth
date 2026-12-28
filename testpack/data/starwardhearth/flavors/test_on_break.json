@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh_cn": "测试·破坏粉碎",
+    "en_us": "Test: Shatter On Break"
+  },
+  "icon": "minecraft:brick",
+  "ingredient": [
+    "minecraft:brick"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "on_break",
+      "text": {
+        "zh_cn": "被破坏后粉碎，掉落 5 星尘（不掉星核）",
+        "en_us": "Shatters when broken, drops 5 star dust (no star core)"
+      },
+      "polarity": "negative",
+      "shatter": true,
+      "dust": 5
+    }
+  ]
+}

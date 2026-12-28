@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#O#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "starwardhearth:star_dust"
+    },
+    "O": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "item": "starwardhearth:star_core"
+  }
+}

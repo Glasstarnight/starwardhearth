@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "starwardhearth:star_key"
+    }
+  ],
+  "result": {
+    "item": "starwardhearth:star_dust",
+    "count": 4
+  }
+}

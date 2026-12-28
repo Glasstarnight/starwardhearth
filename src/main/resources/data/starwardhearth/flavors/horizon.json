@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh_cn": "地平",
+    "en_us": "Horizon"
+  },
+  "color": "#A8C256",
+  "icon": "minecraft:pumpkin_pie",
+  "ingredient": [
+    "minecraft:pumpkin",
+    "minecraft:pumpkin_pie"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "domain_geometry",
+      "text": {
+        "zh_cn": "领域水平半径每级 ×1.2",
+        "en_us": "Domain radius ×1.2 per level"
+      },
+      "polarity": "positive",
+      "radius_multiplier": 1.2
+    },
+    {
+      "type": "domain_geometry",
+      "text": {
+        "zh_cn": "领域垂直半高每级 ×0.8",
+        "en_us": "Domain vertical half-height ×0.8 per level"
+      },
+      "polarity": "negative",
+      "vertical_multiplier": 0.8
+    }
+  ]
+}

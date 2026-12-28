@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh_cn": "测试·搜索倍率与费用",
+    "en_us": "Test: Search Radius & Toll"
+  },
+  "icon": "minecraft:compass",
+  "ingredient": [
+    "minecraft:compass"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "search",
+      "text": {
+        "zh_cn": "占星仪搜索范围扩大（每级 ×1.5）",
+        "en_us": "Wider astrolabe search (×1.5 per level)"
+      },
+      "polarity": "positive",
+      "radius_multiplier": 1.5
+    },
+    {
+      "type": "discovery_toll",
+      "text": {
+        "zh_cn": "每次搜索消耗 1 级经验（按等级线性放大）",
+        "en_us": "Each search costs 1 XP level (scales linearly)"
+      },
+      "polarity": "negative",
+      "experience": 1
+    }
+  ]
+}

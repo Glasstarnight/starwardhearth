@@ -1,0 +1,49 @@
+{
+  "name": {
+    "zh_cn": "星空共鸣",
+    "en_us": "Starlit Resonance"
+  },
+  "color": "#8E7CC3",
+  "icon": "starwardhearth:resonance_dust",
+  "ingredient": [
+    "starwardhearth:resonance_dust"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "teleport",
+      "text": {
+        "zh_cn": "视为露天",
+        "en_us": "Treated as outdoors"
+      },
+      "polarity": "positive",
+      "treat_as_outdoors": true
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时升起一串末影烛光",
+        "en_us": "End-rod lights rise when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:end_rod",
+      "count": 14,
+      "radius": 1.4,
+      "height": 1.0,
+      "speed": 0.03,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声空灵的传送响",
+        "en_us": "An ethereal teleport chime when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:entity.ender_eye.launch",
+      "volume": 0.8,
+      "pitch": 1.2,
+      "trigger": "attach"
+    }
+  ]
+}

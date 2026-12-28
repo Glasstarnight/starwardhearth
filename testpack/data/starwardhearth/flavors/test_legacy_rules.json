@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh_cn": "测试·旧复合写法",
+    "en_us": "Test: Legacy domain_rules"
+  },
+  "icon": "minecraft:cobblestone",
+  "ingredient": [
+    "minecraft:cobblestone"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_rules",
+      "text": {
+        "zh_cn": "旧写法：免摔 / 刷怪 / 防爆三条一起开",
+        "en_us": "Legacy: fall / spawn / explosion rules together"
+      },
+      "fall_damage": true,
+      "spawn": true,
+      "explosion": true
+    }
+  ]
+}

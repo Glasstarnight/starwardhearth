@@ -1,0 +1,61 @@
+{
+  "name": {
+    "zh_cn": "自大",
+    "en_us": "Arrogance"
+  },
+  "color": "#D9622B",
+  "icon": "minecraft:gunpowder",
+  "ingredient": [
+    "minecraft:gunpowder",
+    "minecraft:blaze_powder"
+  ],
+  "max_level": 5,
+  "effects": [
+    {
+      "type": "domain_geometry",
+      "text": {
+        "zh_cn": "领域范围扩大（每级 ×1.1）",
+        "en_us": "Larger domain (×1.1 per level)"
+      },
+      "polarity": "positive",
+      "radius_multiplier": 1.1,
+      "vertical_multiplier": 1.1
+    },
+    {
+      "type": "domain_damage",
+      "text": {
+        "zh_cn": "领域内受到的伤害 ×2",
+        "en_us": "Damage taken ×2 in the domain"
+      },
+      "polarity": "negative",
+      "multiplier": 2.0,
+      "per_level": false
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时炸开一圈火星",
+        "en_us": "A ring of sparks when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:flame",
+      "count": 16,
+      "radius": 1.5,
+      "height": 1.0,
+      "speed": 0.05,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声闷爆",
+        "en_us": "A muffled blast when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:entity.generic.explode",
+      "volume": 0.6,
+      "pitch": 0.8,
+      "trigger": "attach"
+    }
+  ]
+}

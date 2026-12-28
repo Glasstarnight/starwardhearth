@@ -1,0 +1,15 @@
+{
+  "priority": 6,
+  "level": 2,
+  "parts": [
+    { "pos": [0, 0, 0], "core": true },
+    { "pos": [0, 0, 1], "tag": "forge:storage_blocks/amethyst" },
+    { "pos": [0, 0, -1], "tag": "forge:storage_blocks/amethyst" },
+    { "pos": [-1, 0, 0], "tag": "forge:storage_blocks/amethyst" },
+    { "pos": [1, 0, 0], "tag": "forge:storage_blocks/amethyst"  },
+    { "pos": [1, 0, 1], "tag": "forge:stone" },
+    { "pos": [1, 0, -1], "tag": "forge:stone" },
+    { "pos": [-1, 0, 1], "tag": "forge:stone" },
+    { "pos": [-1, 0, -1], "tag": "forge:stone" }
+  ]
+}

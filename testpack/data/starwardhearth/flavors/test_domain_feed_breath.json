@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh_cn": "测试·不饿与不耗氧",
+    "en_us": "Test: Feed & Breath"
+  },
+  "icon": "minecraft:kelp",
+  "ingredient": [
+    "minecraft:kelp"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_feed",
+      "text": {
+        "zh_cn": "领域内饥饿值保持在 15（不是满值）",
+        "en_us": "Hunger is kept at 15 in the domain (not full)"
+      },
+      "polarity": "positive",
+      "food": 15,
+      "saturation": 5
+    },
+    {
+      "type": "domain_breath",
+      "text": {
+        "zh_cn": "领域内氧气值保持在 100（不是满值）",
+        "en_us": "Air is kept at 100 in the domain (not full)"
+      },
+      "polarity": "positive",
+      "air": 100
+    }
+  ]
+}

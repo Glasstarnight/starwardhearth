@@ -1,0 +1,230 @@
+{
+  "id": "domain",
+  "icon": "minecraft:beacon",
+  "disabledBy": "domain",
+  "title": {
+    "zh_cn": "星引领域",
+    "en_us": "Star Domain"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": {
+        "zh_cn": "领域是什么",
+        "en_us": "What a domain is"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "2 级及以上的星引，会在星核周围撑起一片「星引领域」。领域之内：\n\n摔落不受伤；不会自然刷出敌对生物；爆炸炸不坏方块。\n\n领域有固定范围，离开范围就不再受保护。",
+            "en_us": "A Starward at level 2 or higher raises a star domain around its core. Inside it:\n\nfall damage is cancelled; hostile mobs do not spawn naturally; explosions cannot break blocks.\n\nThe domain has a fixed range. Step outside and it no longer protects you."
+          }
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "出现领域的最低等级", "en_us": "Lowest level with a domain" },
+              "value": { "zh_cn": "{domainMinLevel} 级", "en_us": "Level {domainMinLevel}" }
+            },
+            {
+              "label": { "zh_cn": "2 级星引的水平半径", "en_us": "Horizontal radius at level 2" },
+              "value": { "zh_cn": "{domainRadius2} 格", "en_us": "{domainRadius2} blocks" }
+            },
+            {
+              "label": { "zh_cn": "3 级星引的水平半径", "en_us": "Horizontal radius at level 3" },
+              "value": { "zh_cn": "{domainRadius3} 格", "en_us": "{domainRadius3} blocks" }
+            },
+            {
+              "label": { "zh_cn": "竖直方向", "en_us": "Vertical extent" },
+              "value": { "zh_cn": "上下各 {domainVerticalRadius} 格", "en_us": "{domainVerticalRadius} blocks up and down" }
+            },
+            {
+              "label": { "zh_cn": "星引领域功能", "en_us": "Star domain feature" },
+              "value": { "zh_cn": "{domainEnabled}", "en_us": "{domainEnabled}" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "1 级星引没有领域。把星引搭到 {domainMinLevel} 级才会出现。",
+            "en_us": "A level 1 Starward has no domain. Build it up to level {domainMinLevel} and it appears."
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "title": {
+        "zh_cn": "边界提醒",
+        "en_us": "Boundary hints"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "走到领域边缘时，边界上会出现暖金色星尘：",
+            "en_us": "Approaching the edge, warm golden stardust shows up on the boundary:"
+          }
+        },
+        {
+          "type": "steps",
+          "steps": [
+            {
+              "text": {
+                "zh_cn": "走路或游泳：沿最近边界的一小段弧线。",
+                "en_us": "Walking or swimming: a short arc along the nearest boundary."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "创造飞行：你身边的一层体积尘埃。",
+                "en_us": "Creative flight: a cloud of dust around you."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "站在边界附近：星核上下的水平截面。",
+                "en_us": "Standing near the edge: horizontal cross-sections above and below the core."
+              }
+            }
+          ]
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "边界提醒（你本机的设置）", "en_us": "Boundary hint (your own setting)" },
+              "value": { "zh_cn": "{domainHintEnabled}", "en_us": "{domainHintEnabled}" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "提醒只出现在你本来就看得见的星引上。",
+            "en_us": "Hints only appear for stars you can already see."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": {
+        "zh_cn": "三条规矩",
+        "en_us": "Three rules"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "领域内只改三件事：",
+            "en_us": "Only three things change inside a domain:"
+          }
+        },
+        {
+          "type": "steps",
+          "steps": [
+            {
+              "text": {
+                "zh_cn": "落地不疼：落在领域内的坠落伤害直接免除（只对玩家）。",
+                "en_us": "No fall pain: fall damage is cancelled if you land inside (players only)."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "不刷怪：自然生成与区块生成被拦下；刷怪笼是否生效由服务器设置。已有的怪物不会被清掉。",
+                "en_us": "No spawning: natural and chunk-generation spawns are blocked; spawners depend on server settings. Existing mobs are not removed."
+              }
+            },
+            {
+              "text": {
+                "zh_cn": "炸不掉：领域内方块不会被爆炸破坏；伤害、音效、粒子照旧。领域外的方块照样受损。",
+                "en_us": "No blast damage to blocks inside; damage, sound and particles still happen. Blocks outside the domain are affected as usual."
+              }
+            }
+          ]
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "label": { "zh_cn": "落地免摔", "en_us": "Fall protection" },
+              "value": { "zh_cn": "{domainFallDamage}", "en_us": "{domainFallDamage}" }
+            },
+            {
+              "label": { "zh_cn": "抑制自然刷怪", "en_us": "Spawn suppression" },
+              "value": { "zh_cn": "{domainSpawn}", "en_us": "{domainSpawn}" }
+            },
+            {
+              "label": { "zh_cn": "方块免疫爆炸", "en_us": "Block blast immunity" },
+              "value": { "zh_cn": "{domainExplosion}", "en_us": "{domainExplosion}" }
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "text": {
+            "zh_cn": "领域对所有人生效，不区分是谁搭的星引。",
+            "en_us": "A domain applies to everyone, regardless of who built the Starward."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toggle",
+      "title": {
+        "zh_cn": "单独关闭",
+        "en_us": "Turning it off per star"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "空手蹲下右键星核打开改名界面，取消勾选「星引领域」，这颗星就没有领域了。\n\n只影响领域：星星照常在星空里，照常传送，照常能被记录。",
+            "en_us": "Sneak with an empty hand, right-click the core to open the rename screen and clear the \"star domain\" checkbox — this star has no domain now.\n\nOnly the domain is affected: the star still shows in the sky, can still be traveled to, and can still be discovered."
+          }
+        },
+        {
+          "type": "warn",
+          "text": {
+            "zh_cn": "重新点亮星引后，领域恢复为默认开启。",
+            "en_us": "Re-activating the Starward resets its domain to on."
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "服务器可以整体关闭领域；关闭后这一章会变成一页提示。",
+            "en_us": "A server can turn domains off entirely; this chapter then collapses into a single notice page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flavor_link",
+      "title": {
+        "zh_cn": "风味会改变它",
+        "en_us": "Flavors change it"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "风味会改变领域的范围与规矩。\n\n想知道某台星核此刻的实际范围与规矩：准星指向星核，站立时看净结果（实际格数与倍率），蹲下看逐条明细。",
+            "en_us": "Flavors change both the size and the rules. To see this core's real numbers right now: aim at it and read the summary while standing (actual size and multipliers), or sneak for the line-by-line breakdown."
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "zh_cn": "风味的附加与取下见第 7 章。",
+            "en_us": "Attaching and washing off flavors is covered in chapter 7."
+          }
+        }
+      ]
+    }
+  ]
+}

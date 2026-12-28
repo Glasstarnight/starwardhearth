@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "starwardhearth:block/star_anchor" },
+    "facing=east": { "model": "starwardhearth:block/star_anchor", "y": 90 },
+    "facing=south": { "model": "starwardhearth:block/star_anchor", "y": 180 },
+    "facing=west": { "model": "starwardhearth:block/star_anchor", "y": 270 }
+  }
+}

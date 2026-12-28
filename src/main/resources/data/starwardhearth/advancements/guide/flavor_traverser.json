@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:flavor_crystal"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.flavor_traverser.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.flavor_traverser.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/full_flavors",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

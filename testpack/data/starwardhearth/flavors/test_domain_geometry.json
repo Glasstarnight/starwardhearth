@@ -1,0 +1,24 @@
+{
+  "name": {
+    "zh_cn": "测试·领域几何",
+    "en_us": "Test: Domain Geometry"
+  },
+  "icon": "minecraft:glass",
+  "ingredient": [
+    "minecraft:glass"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "domain_geometry",
+      "text": {
+        "zh_cn": "领域变宽变扁（水平每级 ×1.5，最多 ×2；垂直每级 ×0.5）",
+        "en_us": "Wider and flatter domain (horiz ×1.5 capped ×2, vert ×0.5 per level)"
+      },
+      "polarity": "positive",
+      "radius_multiplier": 1.5,
+      "vertical_multiplier": 0.5,
+      "radius_cap": 2.0
+    }
+  ]
+}

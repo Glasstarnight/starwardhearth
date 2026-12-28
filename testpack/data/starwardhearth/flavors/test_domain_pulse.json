@@ -1,0 +1,69 @@
+{
+  "name": {
+    "zh_cn": "测试·每秒节拍",
+    "en_us": "Test: Domain Pulse"
+  },
+  "icon": "minecraft:golden_apple",
+  "ingredient": [
+    "minecraft:golden_apple"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_heal",
+      "text": {
+        "zh_cn": "每秒回复 2 点生命",
+        "en_us": "Regain 2 health per second"
+      },
+      "polarity": "positive",
+      "amount": 2
+    },
+    {
+      "type": "domain_bleed",
+      "text": {
+        "zh_cn": "每秒流失 1 点生命（不可致死）",
+        "en_us": "Lose 1 health per second (non-lethal)"
+      },
+      "polarity": "negative",
+      "amount": 1
+    },
+    {
+      "type": "domain_repair",
+      "text": {
+        "zh_cn": "每秒修复主手、副手与背包物品 2 点耐久",
+        "en_us": "Repair main hand, off hand and inventory by 2 durability per second"
+      },
+      "polarity": "positive",
+      "amount": 2,
+      "slots": ["mainhand", "offhand", "inventory"]
+    },
+    {
+      "type": "domain_armor_wear",
+      "text": {
+        "zh_cn": "每秒磨损护甲 1 点耐久（磨到 1 点就停）",
+        "en_us": "Wear armor by 1 durability per second (never breaks)"
+      },
+      "polarity": "negative",
+      "amount": 1,
+      "slots": ["armor"]
+    },
+    {
+      "type": "domain_drain_xp",
+      "text": {
+        "zh_cn": "每秒扣 1 点经验",
+        "en_us": "Lose 1 experience point per second"
+      },
+      "polarity": "negative",
+      "amount": 1
+    },
+    {
+      "type": "domain_starve",
+      "text": {
+        "zh_cn": "每秒增加 2 点饥饿消耗度",
+        "en_us": "Gain 2 exhaustion per second"
+      },
+      "polarity": "negative",
+      "amount": 2
+    }
+  ]
+}

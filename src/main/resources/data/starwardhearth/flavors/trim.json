@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh_cn": "裁剪",
+    "en_us": "Trim"
+  },
+  "color": "#A0522D",
+  "icon": "minecraft:wooden_pickaxe",
+  "ingredient": [
+    "minecraft:wooden_pickaxe"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_mine_speed",
+      "text": {
+        "zh_cn": "领域内挖掘速度 ×2",
+        "en_us": "Mining speed ×2 in the domain"
+      },
+      "polarity": "positive",
+      "multiplier": 2.0
+    },
+    {
+      "type": "domain_damage_floor",
+      "text": {
+        "zh_cn": "领域内单次受伤至少损失 4 点生命",
+        "en_us": "Each hit deals at least 4 damage in the domain"
+      },
+      "polarity": "negative",
+      "amount": 4
+    }
+  ]
+}

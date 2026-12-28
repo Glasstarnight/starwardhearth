@@ -1,0 +1,24 @@
+{
+  "name": {
+    "zh_cn": "测试·领域药水状态",
+    "en_us": "Test: Player Status"
+  },
+  "icon": "minecraft:apple",
+  "ingredient": [
+    "minecraft:apple"
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "player_status",
+      "text": {
+        "zh_cn": "领域内获得力量（1 级 = 力量 II，之后每级 +1 级）",
+        "en_us": "Strength in the domain (Lv1 = Strength II, +1 per level)"
+      },
+      "effect": "minecraft:strength",
+      "amplifier_base": 1,
+      "amplifier_per_level": 1,
+      "duration_ticks": 200
+    }
+  ]
+}

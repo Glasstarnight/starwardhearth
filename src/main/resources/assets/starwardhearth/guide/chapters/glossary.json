@@ -1,0 +1,122 @@
+{
+  "id": "glossary",
+  "icon": "minecraft:book",
+  "title": {
+    "zh_cn": "名词速查",
+    "en_us": "Glossary"
+  },
+  "sections": [
+    {
+      "id": "core",
+      "title": {
+        "zh_cn": "星核与星引",
+        "en_us": "Cores and Starwards"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "每条一句话；想看细节回到对应章节。\n\n星核：星星信息的载体方块，身份、拥有者、名字、公有私有都存在它的方块实体里。\n\n星引：右键星核搭出的多方块结构；星引激活，星核才工作。\n\n星星：绑定在星核上的观星标记，只在观星模式中渲染。\n\n拥有者：放下星核的人；决定谁能改名、谁能切公有私有。\n\n公有 / 私有：星星的可见性；默认私有，勾选后全服可见。\n\n记录（发现）：右键非公有星核把星星记进自己的清单；永久、不会消失。\n\n建造预览：手持钥匙蹲下右键未激活星核打出的金色线框，标出还差哪些格子。",
+            "en_us": "One line each; see the chapter for details.\n\nStar Core: the block that carries a star's identity, owner, name and visibility.\n\nStarward: the multiblock structure built around a core; the core only works while it is lit.\n\nStar: the stargazing marker bound to a core, rendered only in stargazing mode.\n\nOwner: whoever placed the core; decides who can rename it and change its visibility.\n\nPublic / private: star visibility; private by default, public after ticking the box.\n\nDiscovery: right-clicking a non-public core to record the star permanently.\n\nBuild preview: gold outlines shown by sneak-right-clicking an unlit core with the Star Key."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "title": {
+        "zh_cn": "观星",
+        "en_us": "Stargazing"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "观星模式：站在已激活星核上、把视线抬高右键（或右键脚下的星核）进入的星空视图。\n\n星维度：观星时天穹显示的那片星空所属的维度。默认是单星维度（所有维度合在一起）；配置里可改成多星维度（按维度分开，右键循环切换）。",
+            "en_us": "Stargazing mode: the sky view entered by looking up and right-clicking while standing on a lit core (or by right-clicking the core itself).\n\nSky dimension: the world whose sky is currently shown. The default single sky dimension merges every world into one sky; switch to multiple sky dimensions in the config to keep them separate and cycle with right-click."
+          }
+        }
+      ]
+    },
+    {
+      "id": "astrolabe",
+      "title": {
+        "zh_cn": "占星仪与搜索",
+        "en_us": "Astrolabe and search"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "占星仪：搜索结构的观测设备；借附近已激活星引的等级算半径。\n\n结构搜索：在当前维度找某一种世界生成结构，只回坐标与距离、不传送。\n\n群系搜索：找某个群系；与结构搜索共用同一套记录规则，「最近」指最近采样点。\n\n已发现记录：占星仪搜到的目标记录；搜索时跳过，右栏长期保存。\n\n引路星：从已发现坐标生成的观星目标；不是方块、不是星核，每人同时一颗。\n\n落点方式：触地 / 高空，生成引路星时选定并记在那条记录里。",
+            "en_us": "Astrolabe: the structure search device; borrows the level of a nearby lit Starward.\n\nStructure search: locate a worldgen structure in this dimension; returns coordinates, never teleports.\n\nBiome search: locate a biome under the same record rules; 'nearest' means the nearest sample point.\n\nDiscovery record: a located target that later searches skip, kept in the right column.\n\nGuiding Star: an observation target made from a discovery; not a block, one per player.\n\nLanding mode: ground or sky, chosen when the Guiding Star is created and stored in its record."
+          }
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title": {
+        "zh_cn": "传送",
+        "en_us": "Travel"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "星云滑行：高空落点给的流星形态；下落限速、可蹲键解除。\n\n引星失谐：不规范传送的惩罚，会累积「失谐余温」并授予进度「与星同眠」。\n\n失谐余温：引星失谐后获得的状态，等级越高下一次失谐扣血越多、被流星击中时伤害越高，到期后逐级退去。\n\n重力絮乱：引星失谐的可选效果（默认关闭）；开启后期间重力会随机变轻 / 变重。\n\n观星镜：绑到星核上就能随身携带的传送道具；蓄力右键传送，用星尘回炉补充能。",
+            "en_us": "Nebula Glide: the meteor form granted by a sky landing; caps fall speed and can be ended by sneaking.\n\nStellar Dissonance: the penalty for an improper teleport; it accumulates Dissonance Afterglow and grants the Sleeping Among Stars advancement.\n\nDissonance Afterglow: the state gained after Stellar Dissonance; higher levels cost more health on your next improper teleport and multiply meteor strike damage against you, and it steps down level by level after expiring.\n\nGravity Disorder: the optional effect from Stellar Dissonance (off by default); while it lasts your gravity is randomly lighter or heavier.\n\nStargazing Mirror: a portable teleport item bound to a core; hold right-click to charge, and recharge it with Star Dust."
+          }
+        }
+      ]
+    },
+    {
+      "id": "meteor",
+      "title": {
+        "zh_cn": "流星与材料",
+        "en_us": "Meteors and materials"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "流星：夜晚随机落下的发光投掷物，斜着砸向地面。\n\n落星簇 / 落星尘：流星落地结出的发光小簇 / 基础产物，星尘是星核与占星仪唯一的合成材料。",
+            "en_us": "Meteor: a glowing projectile that falls at night and streaks down at an angle.\n\nFallen Star Cluster / Star Dust: the glowing cluster left by a meteor / the basic material for cores and Astrolabes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "title": {
+        "zh_cn": "星引领域",
+        "en_us": "Star domain"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "星引领域：2 级及以上星引在星核周围撑起的保护范围；落地免摔、抑制自然刷怪、方块免疫爆炸。",
+            "en_us": "Star Domain: the protected area a level 2+ Starward raises around its core; no fall damage, no natural spawns, no blast damage to blocks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flavor",
+      "title": {
+        "zh_cn": "风味",
+        "en_us": "Flavors"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "zh_cn": "风味：贴在星核上的一组属性，会改领域规矩与范围、传送判定、搜索半径或破坏产物；好处与代价并存。\n\n风味物质：满足某种风味材料条件的物品——可以是具体物品，也可以是物品标签，原版物品同样算。\n\n风味等级：同一种风味重复附加得到的层级；等级越高效果越强，好处与代价一起放大。\n\n褪星露：把风味从星核上洗下来的药剂；每瓶剥掉「最后附加」的 1 级，并弹出 1 枚风味结晶。\n\n风味结晶：取下风味得到的物品载体，1 枚 = 1 级；丢回星核上方即贴回。\n\n风味效果原语：风味效果的种类；每种风味由若干条组成，数据包只能组合它们、调整数值。",
+            "en_us": "Flavor: a set of properties attached to a core; changes domain rules and size, travel checks, search radius or break drops; benefits come with costs.\n\nFlavor material: any item matching a flavor's material condition — a specific item or an item tag; vanilla items count too.\n\nFlavor level: the layer reached by attaching the same flavor again; higher levels are stronger, and benefits and costs scale together.\n\nFlavor Dew: the wash that strips flavors off a core; each bottle removes 1 level of the latest flavor and pops out a Flavor Crystal.\n\nFlavor Crystal: the item form of a stripped level, 1 crystal = 1 level; drop it back on the core to restore it.\n\nFlavor effect type: every flavor is built from several of these; data packs combine them and tune the numbers."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": {
+    "zh_cn": "无拘",
+    "en_us": "Unbound"
+  },
+  "color": "#5DADE2",
+  "icon": "minecraft:elytra",
+  "ingredient": [
+    "minecraft:elytra"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_flight",
+      "text": {
+        "zh_cn": "领域内可以飞行",
+        "en_us": "Flight is allowed in the domain"
+      },
+      "polarity": "positive"
+    },
+    {
+      "type": "on_break",
+      "text": {
+        "zh_cn": "被破坏后粉碎",
+        "en_us": "Shatters when broken"
+      },
+      "polarity": "negative",
+      "shatter": true,
+      "dust": 3
+    },
+    {
+      "type": "domain_knockback",
+      "text": {
+        "zh_cn": "领域内受到的击退 ×2",
+        "en_us": "Knockback taken ×2 in the domain"
+      },
+      "polarity": "negative",
+      "multiplier": 2.0
+    },
+    {
+      "type": "particle",
+      "text": {
+        "zh_cn": "附加时涌起一团云",
+        "en_us": "A puff of cloud when the flavor is attached"
+      },
+      "polarity": "positive",
+      "particle": "minecraft:cloud",
+      "count": 12,
+      "radius": 1.6,
+      "height": 1.4,
+      "speed": 0.03,
+      "trigger": "attach"
+    },
+    {
+      "type": "sound",
+      "text": {
+        "zh_cn": "附加时一声振翅",
+        "en_us": "A wingbeat when the flavor is attached"
+      },
+      "polarity": "positive",
+      "sound": "minecraft:entity.phantom.flap",
+      "volume": 0.8,
+      "pitch": 1.2,
+      "trigger": "attach"
+    }
+  ]
+}

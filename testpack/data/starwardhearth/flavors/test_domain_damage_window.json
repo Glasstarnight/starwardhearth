@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh_cn": "测试·伤害窗口（下限赢）",
+    "en_us": "Test: Damage Window (Floor Wins)"
+  },
+  "icon": "minecraft:obsidian",
+  "ingredient": [
+    "minecraft:obsidian"
+  ],
+  "max_level": 1,
+  "effects": [
+    {
+      "type": "domain_damage_cap",
+      "text": {
+        "zh_cn": "单次伤害最多 1 点",
+        "en_us": "Damage per hit capped at 1"
+      },
+      "polarity": "positive",
+      "amount": 1
+    },
+    {
+      "type": "domain_damage_floor",
+      "text": {
+        "zh_cn": "单次伤害至少 3 点（与上限冲突时下限赢）",
+        "en_us": "At least 3 damage per hit (floor wins over cap)"
+      },
+      "polarity": "negative",
+      "amount": 3
+    }
+  ]
+}

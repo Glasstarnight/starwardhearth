@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "starwardhearth:star_key"
+    },
+    "title": {
+      "translate": "guide.starwardhearth.altar.title"
+    },
+    "description": {
+      "translate": "guide.starwardhearth.altar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "starwardhearth:guide/core",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
