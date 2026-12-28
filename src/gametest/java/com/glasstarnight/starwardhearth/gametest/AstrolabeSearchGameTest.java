@@ -180,7 +180,7 @@ public final class AstrolabeSearchGameTest {
         helper.assertTrue(open.radiusBlocks() == 504,
                 "打开包半径应为 420 × 1.2 = 504 格，实际 " + open.radiusBlocks());
         helper.assertTrue(open.task() == null, "没有进行中的任务时摘要应为 null");
-        helper.assertTrue(!open.sets().isEmpty(), "结构集合目录不应为空");
+        helper.assertTrue(!open.structures().isEmpty(), "结构目录不应为空");
         helper.assertTrue(!open.biomes().isEmpty(), "群系目录不应为空");
         helper.assertTrue(open.biomes().contains(target), "目标群系应出现在打开包的群系目录里");
         helper.assertTrue(open.history().isEmpty(), "新玩家的历史记录应为空");

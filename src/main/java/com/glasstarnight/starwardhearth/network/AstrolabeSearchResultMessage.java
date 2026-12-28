@@ -45,7 +45,7 @@ public class AstrolabeSearchResultMessage {
     /** 总开关关闭。 */
     public static final byte STATUS_DISABLED = 8;
 
-    /** 目标在本维度不存在 / 为空（结构集合不存在、群系不属于该维度）。 */
+    /** 目标在本维度不存在（结构不存在、群系不属于该维度）。 */
     public static final byte STATUS_INVALID_SET = 9;
 
     /** 半径过大，圆心数量超过上限。 */
@@ -63,7 +63,7 @@ public class AstrolabeSearchResultMessage {
     /** 搜索目标类型（结构 / 群系）。 */
     private final SearchKind kind;
 
-    /** 搜索目标 ID（结构集合 / 群系）。 */
+    /** 搜索目标 ID（结构 / 群系）。 */
     private final ResourceLocation targetId;
 
     /** 状态码。 */

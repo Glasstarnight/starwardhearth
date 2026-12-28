@@ -20,9 +20,10 @@ import java.util.Objects;
  * @param player        发起本次搜索的服务端玩家（任务存续期间玩家在线；下线会取消任务）
  * @param astrolabePos  占星仪坐标（观测原点）
  * @param kind          搜索目标类型（结构 / 群系）
- * @param targetId      搜索目标 ID（结构集合 / 群系）
- * @param structureSet  结构模式下的结构集合持有者；群系模式为 {@code null}
- * @param structures    结构模式下结构集合展开后的持有者集合；群系模式为 {@code null}
+ * @param targetId      搜索目标 ID（结构 / 群系）
+ * @param structureSet  结构模式下目标结构所属的代表集合（仅用于成本估算：网格步长 / 每 tick 上限；
+ *                      一个结构属于多个集合时取间距最小的那个）；群系模式或没有集合归属时为 {@code null}
+ * @param structures    结构模式下只含目标结构的持有者集合；群系模式为 {@code null}
  * @param biome         群系模式下的目标群系；结构模式为 {@code null}
  * @param radiusBlocks  搜索半径（格，已含星引等级与风味倍率）
  * @param radiusChunks  搜索半径（区块，向上取整）

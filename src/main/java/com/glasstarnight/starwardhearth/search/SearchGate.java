@@ -58,7 +58,7 @@ public final class SearchGate {
         /** 目标群系在当前维度可搜索。 */
         BIOME_TARGET(Reason.INVALID_TARGET),
 
-        /** 目标结构集合在当前维度可搜索且结构列表非空。 */
+        /** 目标结构在当前维度可搜索（属于某个可搜索的结构集合）。 */
         STRUCTURE_TARGET(Reason.INVALID_SET),
 
         /** 经验等级足够支付搜索收费（通过时即扣；排在半径校验之后，校验失败不扣费）。 */
@@ -125,7 +125,7 @@ public final class SearchGate {
         INVALID_TARGET("message.starwardhearth.astrolabe.invalid_target",
                 AstrolabeSearchResultMessage.STATUS_INVALID_SET),
 
-        /** 目标结构集合不在当前维度的可搜索目录里（或结构列表为空）。 */
+        /** 目标结构不在当前维度的可搜索目录里（不属于任何可搜索的结构集合）。 */
         INVALID_SET("message.starwardhearth.astrolabe.invalid_set",
                 AstrolabeSearchResultMessage.STATUS_INVALID_SET),
 

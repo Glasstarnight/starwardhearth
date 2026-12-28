@@ -29,7 +29,7 @@ import java.util.UUID;
  * @param dimension  目标所在维度
  * @param pos        占星仪搜到的命中坐标
  * @param kind       搜索目标类型（结构 / 群系）
- * @param targetId   搜索目标 ID（结构集合 / 群系）
+ * @param targetId   搜索目标 ID（结构 / 群系）
  * @param mode       落点方式（触地 / 高空）
  * @param playerName 生成它的玩家名（日志与提示用）
  * @param gameTime   生成时的游戏时间

@@ -47,19 +47,6 @@ final class ClientUiCheck {
         Check.eq("sortIdsBySource 不改输入", ids.get(0), modB);
         Check.isTrue("sortIdsBySource 返回新列表", sorted != ids);
 
-        OpenAstrolabeMessage.CatalogEntry mcAEntry =
-                new OpenAstrolabeMessage.CatalogEntry(mcA, List.of());
-        OpenAstrolabeMessage.CatalogEntry mcBEntry =
-                new OpenAstrolabeMessage.CatalogEntry(mcB, List.of());
-        OpenAstrolabeMessage.CatalogEntry modAEntry =
-                new OpenAstrolabeMessage.CatalogEntry(modA, List.of());
-        OpenAstrolabeMessage.CatalogEntry modBEntry =
-                new OpenAstrolabeMessage.CatalogEntry(modB, List.of());
-        List<OpenAstrolabeMessage.CatalogEntry> entries = List.of(modBEntry, mcBEntry, modAEntry, mcAEntry);
-        Check.eq("sortBySource 与 ID 版同一套规则",
-                AstrolabeCatalog.sortBySource(entries),
-                List.of(mcAEntry, mcBEntry, modAEntry, modBEntry));
-
         ResourceLocation modTarget = new ResourceLocation("modx", "target");
         ResourceLocation modOther = new ResourceLocation("modx", "other");
         List<ResourceLocation> catalog = List.of(mcA, modTarget, modOther);

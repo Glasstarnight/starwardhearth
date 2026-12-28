@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 import java.util.function.Supplier;
 
 /**
- * 客户端 → 服务端：在占星仪上搜索一个目标（结构集合或群系）。
+ * 客户端 → 服务端：在占星仪上搜索一个目标（结构或群系）。
  *
  * <p>客户端只发“哪台占星仪 + 哪种模式 + 哪个目标”，不附等级、半径、坐标原点、采样步长——
  * 这些全部由服务端重新校验后决定，客户端无法借此放大搜索范围或抬高采样精度。</p>
@@ -27,7 +27,7 @@ public class AstrolabeSearchRequestMessage {
     /** 搜索目标类型（结构 / 群系）。 */
     private final SearchKind kind;
 
-    /** 搜索目标 ID（结构集合 ID / 群系 ID）。 */
+    /** 搜索目标 ID（结构 ID / 群系 ID）。 */
     private final ResourceLocation targetId;
 
     /** 群系采样高度档位（结构模式忽略；服务端只认档位，不认自定义层）。 */

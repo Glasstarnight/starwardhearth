@@ -11,9 +11,9 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /**
- * 占星仪原版控件布局与文案选择（{@link AstrolabeControls}）及目标显示名翻译键回退
+ * 占星仪原版控件布局与文案选择（{@link AstrolabeControls}）及目标显示名翻译键
  * （{@link AstrolabeCatalog#displayNameKey}）的纯逻辑断言：控件矩形、按钮文案键、
- * 最近结果状态码 → 文案键、结构 / 群系显示名的翻译键链。
+ * 最近结果状态码 → 文案键、结构 / 群系显示名的翻译键。
  *
  * <p>这些坐标与映射原先内联在 {@code AstrolabeScreen} 里：坐标写错只会画歪 / 点不到按钮，
  * 状态码选错文案只会静默显示另一条消息，都不会编译报错。原版控件实例创建、点击分发与
@@ -168,32 +168,19 @@ final class AstrolabeControlsCheck {
     }
 
     /**
-     * 目标显示名的翻译键回退：群系单键、结构集合键 → 集合内结构键 → 自身结构键 → null。
+     * 目标显示名的翻译键：结构走 structure.*，群系走 biome.*；缺翻译返回 null。
      */
     private static void displayNames() {
         Check.eq("群系：有 biome 翻译键", AstrolabeCatalog.displayNameKey(SearchKind.BIOME, PLAINS,
-                List.of(), key -> true), "biome.minecraft.plains");
+                key -> true), "biome.minecraft.plains");
         Check.eq("群系：没有翻译键返回 null", AstrolabeCatalog.displayNameKey(SearchKind.BIOME, ABYSS,
-                List.of(), key -> false), null);
-        Check.eq("结构：集合键优先于集合内结构键", AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE,
-                List.of(PLAINS), keys("structure_set.minecraft.village", "structure.minecraft.plains")),
-                "structure_set.minecraft.village");
-        Check.eq("结构：集合键缺失时退回集合内第一个有翻译的结构键",
-                AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE, List.of(PLAINS, ABYSS),
-                        keys("structure.minecraft.plains", "structure.starwardhearth.abyss")),
-                "structure.minecraft.plains");
-        Check.eq("结构：集合内前一个无翻译时取后一个有翻译的",
-                AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE, List.of(PLAINS, ABYSS),
-                        keys("structure.starwardhearth.abyss")),
-                "structure.starwardhearth.abyss");
-        Check.eq("结构：集合内无翻译时用自身结构键兜底",
-                AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE, List.of(PLAINS),
-                        keys("structure.minecraft.village")),
-                "structure.minecraft.village");
-        Check.eq("结构：什么翻译都没有返回 null", AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE,
-                List.of(PLAINS), key -> false), null);
+                key -> false), null);
+        Check.eq("结构：直接使用 structure 翻译键", AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE,
+                keys("structure.minecraft.village")), "structure.minecraft.village");
+        Check.eq("结构：没有翻译键返回 null", AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE,
+                key -> false), null);
         Check.eq("结构：不会误用 biome 键", AstrolabeCatalog.displayNameKey(SearchKind.STRUCTURE, VILLAGE,
-                List.of(), keys("biome.minecraft.village")), null);
+                keys("biome.minecraft.village")), null);
     }
 
     /**

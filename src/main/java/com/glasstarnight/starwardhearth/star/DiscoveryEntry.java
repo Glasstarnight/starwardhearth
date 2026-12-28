@@ -10,13 +10,16 @@ import java.util.UUID;
 /**
  * 一条“已发现目标”记录：谁、在哪个维度、搜的哪一类、哪一次、在哪发现的。
  *
- * <p>记录按**类型 + 目标 + 坐标**去重（{@link #key()}），不按实际命中的结构 ID：同一个结构集合
- * 可能包含多个变体（村庄、废弃传送门等），玩家关心的是“这个位置的这个集合已经被我搜到过”。
- * 群系模式同理——“这片平原”比“采样点恰好落在平原”更重要。</p>
+ * <p>记录按**类型 + 目标 + 坐标**去重（{@link #key()}）。结构模式下目标是结构 ID——占星仪按结构搜，
+ * 命中的也就是这个结构；群系模式同理——“这片平原”比“采样点恰好落在平原”更重要。</p>
+ *
+ * <p><b>{@code structureSet} 是历史遗留的字段名</b>：旧版本的目标是结构集合 ID，NBT 键至今仍叫
+ * {@code set}。协议 47 起目标改成结构 ID；旧存档在 {@code StarDiscoveryData} 读档时会把目标归一为
+ * 命中的结构 ID，之后的读写、去重与历史过滤都按新口径，不必改 NBT 键。</p>
  *
  * <p><b>为什么要有 {@link SearchKind}</b>：结构与群系共用这份记录表（共用上限、共享开关、历史列表），
- * 但两者的目标 ID 是两套注册表（结构集合 / 群系），光靠 ID 分不开；而且界面要靠它决定
- * 显示名走 {@code structure_set.*} 还是 {@code biome.*} 翻译键。旧存档没有这个字段，读出来
+ * 但两者的目标 ID 是两套注册表（结构 / 群系），光靠 ID 分不开；而且界面要靠它决定
+ * 显示名走 {@code structure.*} 还是 {@code biome.*} 翻译键。旧存档没有这个字段，读出来
  * 按 {@link SearchKind#STRUCTURE} 处理，正好对得上旧语义。</p>
  *
  * <p>为什么记录发现者：{@code search.sharedDiscoveries} 开启时，历史列表要显示“由谁发现”；
@@ -25,7 +28,7 @@ import java.util.UUID;
  * @param playerId     发现者的 UUID
  * @param playerName   发现者名字（共享模式显示用）
  * @param dimension    目标所在维度
- * @param structureSet 搜索目标 ID（结构集合 ID，群系模式下是群系 ID）
+ * @param structureSet 搜索目标 ID（结构 ID / 群系 ID；字段名沿用旧名）
  * @param structure    实际命中的结构 ID（群系模式下与目标相同——采样点无法区分同一群系的不同变体）
  * @param pos          命中坐标（结构起点 / 群系采样点）
  * @param gameTime     发现时的游戏时间（用于排序与淘汰）
@@ -54,7 +57,7 @@ public record DiscoveryEntry(UUID playerId, String playerName, ResourceLocation 
      * @param playerId     发现者 UUID
      * @param playerName   发现者名字
      * @param dimension    维度
-     * @param structureSet 结构集合 ID
+     * @param structureSet 搜索目标 ID（结构 / 群系）
      * @param structure    命中的结构 ID
      * @param pos          坐标
      * @param gameTime     发现时间

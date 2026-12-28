@@ -15,14 +15,14 @@ import net.minecraftforge.fml.DistExecutor;
  * {@link OpenAstrolabeMessage} 带最新摘要）。</p>
  *
  * <p>带上类型是为了让底栏在“界面已切到另一种模式、但后台任务还在跑旧模式”时，
- * 仍能用正确的翻译键显示目标名（结构集合 vs 群系）。</p>
+ * 仍能用正确的翻译键显示目标名（结构 vs 群系）。</p>
  */
 public class AstrolabeProgressMessage {
 
     /** 正在搜索的目标类型。 */
     private final SearchKind kind;
 
-    /** 正在搜索的目标 ID（结构集合 / 群系）。 */
+    /** 正在搜索的目标 ID（结构 / 群系）。 */
     private final ResourceLocation targetId;
 
     /** 已扫描百分比（0~100）。 */

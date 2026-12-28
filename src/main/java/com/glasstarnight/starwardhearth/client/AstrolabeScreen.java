@@ -30,9 +30,7 @@ import org.slf4j.Logger;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 占星仪搜索界面（客户端）。
@@ -41,7 +39,7 @@ import java.util.Map;
  * <ul>
  *     <li><b>顶栏</b>：标题“占星仪”与星引等级 / 搜索半径都靠左；右上角是「最近搜索」「最近查看」
  *         两个快捷按钮与关闭按钮——前两个点击后直接把右栏切到对应目标的历史坐标；</li>
- *     <li><b>左栏（占宽 70%）</b>：当前模式的可搜索目标——结构模式列结构集合、群系模式列群系，
+ *     <li><b>左栏（占宽 70%）</b>：当前模式的可搜索目标——结构模式列结构、群系模式列群系，
  *         都按“原版在前、其它模组按命名空间分组”排序；左上角切换模式；每行显示翻译名 +
  *         右下角小字显示命名空间；列表用滚轮或按住鼠标拖动滚动，右缘画滚动条；</li>
  *     <li><b>右栏</b>：只在左栏选中某个目标时才列出**该目标**的历史搜寻结果（坐标 + 维度），
@@ -84,12 +82,6 @@ public class AstrolabeScreen extends Screen {
 
     /** 搜索半径（格）。 */
     private final int radiusBlocks;
-
-    /** 当前维度可搜索的结构目录（集合 ID + 集合内结构 ID，后者用于翻译显示名）。 */
-    private final List<OpenAstrolabeMessage.CatalogEntry> sets;
-
-    /** 结构集合 ID → 集合内结构 ID（显示名按 {@code structure.*} 翻译键兜底用）。 */
-    private final Map<ResourceLocation, List<ResourceLocation>> structureIdsBySet = new LinkedHashMap<>();
 
     /** 结构模式目录（已按来源排序，与服务器顺序无关，两端各自排）。 */
     private final List<ResourceLocation> structureIds;
@@ -244,15 +236,7 @@ public class AstrolabeScreen extends Screen {
         this.starLevel = message.starLevel();
         this.radiusBlocks = message.radiusBlocks();
         // 目录按“来源”排序：原版在前，其它模组按命名空间分组（数据包结构同样按命名空间落位）
-        this.sets = AstrolabeCatalog.sortBySource(message.sets());
-        for (OpenAstrolabeMessage.CatalogEntry entry : this.sets) {
-            this.structureIdsBySet.put(entry.id(), entry.structureIds());
-        }
-        List<ResourceLocation> structures = new ArrayList<>();
-        for (OpenAstrolabeMessage.CatalogEntry entry : this.sets) {
-            structures.add(entry.id());
-        }
-        this.structureIds = List.copyOf(structures);
+        this.structureIds = AstrolabeCatalog.sortIdsBySource(message.structures());
         this.biomeIds = AstrolabeCatalog.sortIdsBySource(message.biomes());
         this.ui.setFilteredCatalog(new ArrayList<>(currentCatalog()));
         this.history = new ArrayList<>(message.history());
@@ -1429,15 +1413,9 @@ public class AstrolabeScreen extends Screen {
     /**
      * 搜索目标的显示名。
      *
-     * <p>结构模式按顺序尝试三种翻译键：</p>
-     * <ol>
-     *     <li>{@code structure_set.<命名空间>.<路径>}——集合自己的名字（模组 / 数据包可能提供）；</li>
-     *     <li>{@code structure.<命名空间>.<路径>}——集合内**实际结构**的名字。原版只提供这一种：
-     *         {@code structure.minecraft.ancient_city} 有翻译，而
-     *         {@code structure_set.minecraft.ancient_cities} 没有，缺了这一步左栏就会显示英文 ID；</li>
-     *     <li>都没有时把路径美化成可读 ID。</li>
-     * </ol>
-     * <p>群系模式只有 {@code biome.<命名空间>.<路径>} 一种键（原版自带全量翻译），缺翻译时美化路径。</p>
+     * <p>结构模式取 {@code structure.<命名空间>.<路径>}（原版为每个结构都提供了这个键），
+     * 群系模式取 {@code biome.<命名空间>.<路径>}；都没有译文时把路径美化成可读 ID，
+     * 保证不会把原始翻译键直接显示在界面上。</p>
      *
      * @param kind 目标类型
      * @param id   目标 ID（可为 {@code null}）
@@ -1448,7 +1426,7 @@ public class AstrolabeScreen extends Screen {
             return Component.literal("-");
         }
         String key = AstrolabeCatalog.displayNameKey(kind, id,
-                this.structureIdsBySet.getOrDefault(id, List.of()), I18n::exists);
+                I18n::exists);
         return key != null ? Component.translatable(key)
                 : Component.literal(AstrolabeCatalog.prettify(id.getPath()));
     }
@@ -1460,7 +1438,7 @@ public class AstrolabeScreen extends Screen {
      * 现场查，缓存坐标列表反而会过期（记录可被别的占星仪 / 别的玩家共享进来）。</p>
      *
      * @param kind     目标类型（结构 / 群系）
-     * @param targetId 目标 ID（结构集合 / 群系）
+     * @param targetId 目标 ID（结构 / 群系）
      */
     private record RecentTarget(SearchKind kind, ResourceLocation targetId) {
     }

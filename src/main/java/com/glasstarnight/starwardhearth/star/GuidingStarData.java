@@ -54,7 +54,7 @@ public class GuidingStarData extends SavedData {
     /** NBT 键：搜索目标类型（0 = 结构，1 = 群系）。 */
     private static final String KEY_KIND = "kind";
 
-    /** NBT 键：搜索目标 ID（结构集合 / 群系）。 */
+    /** NBT 键：搜索目标 ID（结构 / 群系）。 */
     private static final String KEY_SET = "set";
 
     /** NBT 键：落点方式（0 = 触地，1 = 高空）。 */

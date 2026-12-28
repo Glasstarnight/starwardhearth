@@ -27,7 +27,7 @@ public class SetGuidingStarMessage {
     /** 目标类型（结构 / 群系）。 */
     private final SearchKind kind;
 
-    /** 搜索目标 ID（结构集合 / 群系）。 */
+    /** 搜索目标 ID（结构 / 群系）。 */
     private final ResourceLocation targetId;
 
     /** 记录所在维度。 */

@@ -1,6 +1,5 @@
 package com.glasstarnight.starwardhearth.client;
 
-import com.glasstarnight.starwardhearth.network.OpenAstrolabeMessage;
 import com.glasstarnight.starwardhearth.api.SearchKind;
 import com.glasstarnight.starwardhearth.star.DiscoveryEntry;
 import net.minecraft.resources.ResourceLocation;
@@ -28,27 +27,9 @@ public final class AstrolabeCatalog {
     }
 
     /**
-     * 按“来源”排序结构目录：原版（{@code minecraft}）全部在前，其它模组 / 数据包的结构按
-     * 命名空间分组、组内按路径字典序——这样左栏天然是一段原版、接着一段一个模组。
-     *
-     * @param entries 服务端下发的结构目录
-     * @return 排序后的新列表
-     */
-    public static List<OpenAstrolabeMessage.CatalogEntry> sortBySource(
-            List<OpenAstrolabeMessage.CatalogEntry> entries) {
-        List<OpenAstrolabeMessage.CatalogEntry> sorted = new ArrayList<>(entries);
-        sorted.sort(Comparator
-                .comparingInt((OpenAstrolabeMessage.CatalogEntry entry) ->
-                        "minecraft".equals(entry.id().getNamespace()) ? 0 : 1)
-                .thenComparing(entry -> entry.id().getNamespace())
-                .thenComparing(entry -> entry.id().getPath()));
-        return sorted;
-    }
-
-    /**
-     * 按“来源”排序 ID 目录（群系目录用，与结构目录同一套排序规则）。
-     *
-     * <p>方法名与结构版不同是刻意的：两个 {@code List} 在擦除后签名相同，同名重载会编译失败。</p>
+     * 按“来源”排序 ID 目录（结构与群系目录共用）：原版（{@code minecraft}）全部在前，
+     * 其它模组 / 数据包的目标按命名空间分组、组内按路径字典序——这样左栏天然是一段原版、
+     * 接着一段一个模组。
      *
      * @param ids 原始 ID 列表
      * @return 排序后的新列表
@@ -168,36 +149,24 @@ public final class AstrolabeCatalog {
     }
 
     /**
-     * 搜索目标显示名的翻译键选择：返回应当使用的翻译键；没有任何可用翻译时返回 {@code null}
+     * 搜索目标显示名的翻译键选择：返回应当使用的翻译键；没有可用翻译时返回 {@code null}
      * （由界面退回 {@link #prettify(String)} 的美化路径）。
      *
-     * <p>结构模式按顺序试三种键：集合自己的名字 → 集合内各结构的名字（原版只提供这一种） →
-     * 用集合 ID 当结构键的兜底；群系模式只有 {@code biome.<命名空间>.<路径>}。键是否存在由调用方
-     * 以 {@code I18n::exists} 注入，这样选择规则本身不依赖语言管理器，可在纯逻辑自测里逐分支断言。</p>
+     * <p>结构模式只有 {@code structure.<命名空间>.<路径>} 一种（原版为每个结构都提供了这个键）；
+     * 群系模式只有 {@code biome.<命名空间>.<路径>}。键是否存在由调用方以 {@code I18n::exists} 注入，
+     * 这样选择规则本身不依赖语言管理器，可在纯逻辑自测里逐分支断言。</p>
      *
      * @param kind         目标类型
      * @param id           目标 ID
-     * @param structureIds 集合内的结构 ID（群系模式 / 未知集合传空列表）
      * @param exists       翻译键是否存在
      * @return 翻译键；没有可用翻译时返回 {@code null}
      */
     @Nullable
     public static String displayNameKey(SearchKind kind, ResourceLocation id,
-                                        List<ResourceLocation> structureIds, Predicate<String> exists) {
+                                        Predicate<String> exists) {
         if (kind == SearchKind.BIOME) {
             String biomeKey = "biome." + id.getNamespace() + "." + id.getPath();
             return exists.test(biomeKey) ? biomeKey : null;
-        }
-        String setKey = "structure_set." + id.getNamespace() + "." + id.getPath();
-        if (exists.test(setKey)) {
-            return setKey;
-        }
-        // 集合名没有翻译（原版全体如此）：退回集合内结构自己的名字
-        for (ResourceLocation structureId : structureIds) {
-            String structureKey = "structure." + structureId.getNamespace() + "." + structureId.getPath();
-            if (exists.test(structureKey)) {
-                return structureKey;
-            }
         }
         String structureKey = "structure." + id.getNamespace() + "." + id.getPath();
         return exists.test(structureKey) ? structureKey : null;

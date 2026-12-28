@@ -2,7 +2,7 @@
 
 > 大多数传送模组让你点一个名字。**星引遥乡让你抬头看星星。**
 
-**版本：** `0.5.0-beta` · 测试版，存档格式与配置键保持向后兼容（只增不改）。
+**版本：** `0.5.1-beta` · 测试版
 
 ---
 
@@ -99,7 +99,7 @@ Minecraft 的传送模组大多长这样：右键一个方块，打开菜单，�
 ## 构建与运行
 
 ```bash
-# 构建产物：build/libs/starwardhearth-1.20.1-forge-0.5.0-beta.jar
+# 构建产物：build/libs/starwardhearth-1.20.1-forge-0.5.1-beta.jar
 ./gradlew build
 
 # 启动带 mod 的开发客户端 / 服务端

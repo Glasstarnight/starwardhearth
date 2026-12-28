@@ -11,12 +11,12 @@ import javax.annotation.Nullable;
  * 枚举里，任务推进与界面都不需要写两遍。</p>
  *
  * <p>它还会随记录、网络包一起走：{@code DiscoveryEntry} 靠它区分“这条记录是结构还是群系”，
- * 界面靠它决定显示名走 {@code structure_set.*} 还是 {@code biome.*} 翻译键。因此这个枚举放在
+ * 界面靠它决定显示名走 {@code structure.*} 还是 {@code biome.*} 翻译键。因此这个枚举放在
  * 服务端 / 客户端都能引用的 {@code search} 包，不依赖任何客户端类。</p>
  */
 public enum SearchKind {
 
-    /** 结构（{@code findNearestMapStructure}，目标 ID 是结构集合 ID）。 */
+    /** 结构（{@code findNearestMapStructure}，目标 ID 是结构 ID）。 */
     STRUCTURE(0, "structure"),
 
     /** 群系（{@code findBiomeHorizontal}，目标 ID 是群系 ID）。 */

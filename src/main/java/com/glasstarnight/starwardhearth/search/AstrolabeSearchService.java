@@ -152,9 +152,9 @@ public final class AstrolabeSearchService {
                     task.percent(), eta);
         }
 
-        List<OpenAstrolabeMessage.CatalogEntry> sets = new ArrayList<>();
+        List<ResourceLocation> structures = new ArrayList<>();
         for (StructureCatalog.Entry entry : StructureCatalog.entries(level)) {
-            sets.add(new OpenAstrolabeMessage.CatalogEntry(entry.id(), entry.structureIds()));
+            structures.add(entry.id());
         }
         List<ResourceLocation> biomes = BiomeCatalog.entries(level);
         List<DiscoveryEntry> history = StarDiscoveryData.get(level).entries(player.getUUID(), HISTORY_PAGE_SIZE);
@@ -163,7 +163,7 @@ public final class AstrolabeSearchService {
         List<OpenAstrolabeMessage.AlgorithmEntry> structureAlgorithms = algorithmEntries(SearchKind.STRUCTURE);
         List<OpenAstrolabeMessage.AlgorithmEntry> biomeAlgorithms = algorithmEntries(SearchKind.BIOME);
         replies.open(player, new OpenAstrolabeMessage(
-                astrolabePos, star.level(), radiusBlocks, sets, biomes, history, summary,
+                astrolabePos, star.level(), radiusBlocks, structures, biomes, history, summary,
                 structureAlgorithms, biomeAlgorithms));
         // 引导：第一次真正打开占星仪界面（校验全部通过之后才算）
         GuideService.award(player, GuideStep.ASTROLABE);
@@ -184,7 +184,7 @@ public final class AstrolabeSearchService {
      * @param player       玩家
      * @param astrolabePos 占星仪坐标
      * @param kind         搜索目标类型（结构 / 群系）
-     * @param targetId     搜索目标 ID（结构集合 / 群系）
+     * @param targetId     搜索目标 ID（结构 / 群系）
      * @param depth        群系采样高度档位（结构模式忽略）
      */
     public static void requestSearch(ServerPlayer player, BlockPos astrolabePos, SearchKind kind,
@@ -1059,11 +1059,11 @@ public final class AstrolabeSearchService {
         @Nullable
         private Holder<Biome> biome;
 
-        /** 结构模式下目标结构集合展开后的持有者集合（群系模式为 null）。 */
+        /** 结构模式下只含目标结构的持有者集合（群系模式为 null）。 */
         @Nullable
         private HolderSet<Structure> structures;
 
-        /** 结构模式下目标结构集合的持有者（查目录的结果）。 */
+        /** 结构模式下目标结构所属的代表集合，仅用于成本估算（群系模式 / 无集合归属时为 null）。 */
         @Nullable
         private Holder<StructureSet> structureSet;
 
@@ -1189,7 +1189,7 @@ public final class AstrolabeSearchService {
                 }
                 case STRUCTURE_TARGET -> {
                     resolveTarget();
-                    yield this.structureSet == null || this.structureSet.value().structures().isEmpty();
+                    yield this.structures == null || this.structures.size() == 0;
                 }
                 case TOLL -> chargeToll();
                 case RADIUS -> {
@@ -1256,7 +1256,7 @@ public final class AstrolabeSearchService {
         }
 
         /**
-         * 查一次当前维度的目标目录（结构查结构集合、群系查群系），结果缓存供后续复用。
+         * 查一次当前维度的目标目录（结构查结构、群系查群系），结果缓存供后续复用。
          */
         private void resolveTarget() {
             if (this.targetResolved) {
@@ -1267,12 +1267,14 @@ public final class AstrolabeSearchService {
                 this.biome = BiomeCatalog.find(level(), this.targetId);
                 return;
             }
-            Holder<StructureSet> holder = StructureCatalog.find(level(), this.targetId);
-            if (holder == null || holder.value().structures().isEmpty()) {
+            StructureCatalog.Entry entry = StructureCatalog.find(level(), this.targetId);
+            if (entry == null) {
                 return;
             }
-            this.structureSet = holder;
-            this.structures = StructureCatalog.structuresOf(holder.value());
+            // 目标只含这一个结构：定位返回的只能是它，同集合的其它结构不会再被算进来
+            this.structures = HolderSet.direct(List.of(entry.holder()));
+            // 所属集合只用于成本估算；多集合时取间距最小的那个
+            this.structureSet = StructureCatalog.tightestSet(entry);
         }
 
         /**
@@ -1409,9 +1411,9 @@ public final class AstrolabeSearchService {
         }
 
         /**
-         * 目标结构集合（群系模式为 {@code null}）。
+         * 目标结构（群系模式为 {@code null}）。
          *
-         * @return 结构持有者集合
+         * @return 只含目标结构的持有者集合
          */
         @Nullable
         HolderSet<Structure> structures() {
@@ -1429,7 +1431,9 @@ public final class AstrolabeSearchService {
         }
 
         /**
-         * 结构模式下目标结构集合的持有者（群系模式为 {@code null}）。
+         * 结构模式下目标结构的代表集合（群系模式为 {@code null}）。
+         *
+         * <p>只用于网格步长 / 每 tick 上限的成本估算；一个结构属于多个集合时取间距最小的那个。</p>
          *
          * @return 结构集合持有者
          */
@@ -1607,7 +1611,7 @@ public final class AstrolabeSearchService {
         /** 搜索目标类型（结构 / 群系）。 */
         private final SearchKind kind;
 
-        /** 搜索目标 ID（结构集合 / 群系）。 */
+        /** 搜索目标 ID（结构 / 群系）。 */
         private final ResourceLocation targetId;
 
         /** 目标半径（区块），用于核心落盘前过滤半径外候选。 */

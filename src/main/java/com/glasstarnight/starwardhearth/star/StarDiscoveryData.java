@@ -37,7 +37,7 @@ import java.util.UUID;
  * </ul>
  *
  * <p><b>存储结构</b>：玩家 UUID → 有序记录表（插入顺序即发现顺序），外加一份
- * {@code key → 条目} 的全局索引供共享模式查询。每条记录按“维度 + 结构集合 + 坐标”去重。
+ * {@code key → 条目} 的全局索引供共享模式查询。每条记录按“维度 + 目标 + 坐标”去重。
  * 记录数与存档大小都受 {@code search.discoveryLimitPerPlayer} 限制，超出淘汰最旧的。</p>
  *
  * <p>线程：与其它 {@link SavedData} 一样只在主线程读写；搜索任务本身就在服务端 tick 里推进。</p>
@@ -62,7 +62,7 @@ public class StarDiscoveryData extends SavedData {
     /** NBT 键：维度 ID。 */
     private static final String KEY_DIMENSION = "dimension";
 
-    /** NBT 键：结构集合 ID。 */
+    /** NBT 键：搜索目标 ID（结构 / 群系；旧存档这里是结构集合 ID，读档时归一为结构）。 */
     private static final String KEY_SET = "set";
 
     /** NBT 键：实际命中的结构 ID。 */
@@ -162,6 +162,11 @@ public class StarDiscoveryData extends SavedData {
         }
         // 旧存档没有 kind 键：缺省 0 = 结构，语义与旧版本完全一致
         SearchKind kind = SearchKind.byId(tag.getByte(KEY_KIND));
+        // 结构模式的目标已从结构集合改为结构：旧记录 set 是集合 ID、structure 才是命中的结构，
+        // 读档时把目标归一到结构 ID，与协议 47 之后的去重 / 历史过滤口径一致（新记录两者本就相同）
+        if (kind == SearchKind.STRUCTURE) {
+            set = structure;
+        }
         return new DiscoveryEntry(playerId, playerName, dimension, set, structure,
                 BlockPos.of(tag.getLong(KEY_POS)), tag.getLong(KEY_TIME), kind);
     }
@@ -223,7 +228,7 @@ public class StarDiscoveryData extends SavedData {
      * @param playerId  玩家 UUID
      * @param dimension 维度
      * @param kind      搜索目标类型
-     * @param target    搜索目标 ID（结构集合 / 群系）
+     * @param target    搜索目标 ID（结构 / 群系）
      * @param pos       命中坐标
      * @return 已发现返回 {@code true}
      */
@@ -242,13 +247,13 @@ public class StarDiscoveryData extends SavedData {
      *
      * @param playerId  玩家 UUID
      * @param dimension 维度
-     * @param set       结构集合
+     * @param target    搜索目标 ID（结构）
      * @param pos       结构坐标
      * @return 已发现返回 {@code true}
      */
     public boolean isDiscovered(UUID playerId, ResourceLocation dimension,
-                                ResourceLocation set, BlockPos pos) {
-        return isDiscovered(playerId, dimension, SearchKind.STRUCTURE, set, pos);
+                                ResourceLocation target, BlockPos pos) {
+        return isDiscovered(playerId, dimension, SearchKind.STRUCTURE, target, pos);
     }
 
     /**
@@ -329,7 +334,7 @@ public class StarDiscoveryData extends SavedData {
     /**
      * 记录一个已发现结构。
      *
-     * <p>已存在（同一维度 + 集合 + 坐标）时直接忽略；超过每玩家上限时淘汰最旧的一条，
+     * <p>已存在（同一维度 + 目标 + 坐标）时直接忽略；超过每玩家上限时淘汰最旧的一条，
      * 并同步清理全局索引中确实属于它的条目（共享模式下同键可能属于别人，不能误删）。</p>
      *
      * @param entry 记录

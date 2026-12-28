@@ -22,7 +22,7 @@ public class AstrolabeHistoryPageMessage {
     /** 目标类型（结构 / 群系）。 */
     private final SearchKind kind;
 
-    /** 目标 ID（结构集合 ID / 群系 ID）。 */
+    /** 目标 ID（结构 ID / 群系 ID）。 */
     private final ResourceLocation targetId;
 
     /** 本页记录（按时间倒序）。 */

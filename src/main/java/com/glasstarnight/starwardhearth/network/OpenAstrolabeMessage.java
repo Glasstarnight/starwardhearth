@@ -21,8 +21,7 @@ import java.util.UUID;
  * <p>一次带齐界面需要的全部数据，避免打开时再往返：</p>
  * <ul>
  *     <li>占星仪坐标、借到的星引等级、换算后的搜索半径（格）；</li>
- *     <li>当前维度可搜索的**结构集合**目录（集合 ID + 集合内结构 ID；客户端按
- *         {@code structure_set.*} / {@code structure.*} 翻译键拼显示名）；</li>
+ *     <li>当前维度可搜索的**结构**目录（结构 ID；客户端按 {@code structure.*} 翻译键拼显示名）；</li>
  *     <li>当前维度可搜索的**群系**目录（群系 ID；客户端按 {@code biome.*} 翻译键显示，
  *         原版自带全量翻译）。两种目录一次都发，切换模式不再往返；</li>
  *     <li>该玩家可见的历史记录（最近 200 条，含类型、发现者名字）；</li>
@@ -45,8 +44,8 @@ public class OpenAstrolabeMessage {
     /** 该等级对应的搜索半径（格）。 */
     private final int radiusBlocks;
 
-    /** 当前维度可搜索的结构目录（集合 ID + 集合内结构 ID）。 */
-    private final List<CatalogEntry> sets;
+    /** 当前维度可搜索的结构目录（结构 ID）。 */
+    private final List<ResourceLocation> structures;
 
     /** 当前维度可搜索的群系目录（按 ID 排序）。 */
     private final List<ResourceLocation> biomes;
@@ -63,26 +62,6 @@ public class OpenAstrolabeMessage {
 
     /** 服务端允许本次打开界面使用的群系算法候选（第一项为默认）。 */
     private final List<AlgorithmEntry> biomeAlgorithms;
-
-    /**
-     * 目录条目：结构集合 + 集合内结构 ID。
-     *
-     * <p>集合 ID 用来发搜索请求；集合内结构 ID 只用于客户端拼显示名——原版有
-     * {@code structure.minecraft.ancient_city}（“远古城市”）但没有
-     * {@code structure_set.minecraft.ancient_cities}，只发集合 ID 会导致界面显示英文美化 ID。</p>
-     *
-     * @param id           结构集合 ID
-     * @param structureIds 集合内结构 ID（按集合定义顺序）
-     */
-    public record CatalogEntry(ResourceLocation id, List<ResourceLocation> structureIds) {
-
-        /**
-         * 规范化构造：列表不可变。
-         */
-        public CatalogEntry {
-            structureIds = List.copyOf(structureIds);
-        }
-    }
 
     /**
      * 一个可供玩家选择的服务端搜索算法。
@@ -128,7 +107,7 @@ public class OpenAstrolabeMessage {
      * @param astrolabePos 占星仪坐标
      * @param starLevel    借到的星引等级
      * @param radiusBlocks 搜索半径（格）
-     * @param sets         结构集合目录
+     * @param structures   结构目录（结构 ID）
      * @param biomes       群系目录
      * @param history      历史记录
      * @param task         正在跑的任务摘要，可为 {@code null}
@@ -136,14 +115,14 @@ public class OpenAstrolabeMessage {
      * @param biomeAlgorithms     服务端允许的群系算法候选（第一项为默认）
      */
     public OpenAstrolabeMessage(BlockPos astrolabePos, int starLevel, int radiusBlocks,
-                                List<CatalogEntry> sets, List<ResourceLocation> biomes,
+                                List<ResourceLocation> structures, List<ResourceLocation> biomes,
                                 List<DiscoveryEntry> history, @Nullable TaskSummary task,
                                 List<AlgorithmEntry> structureAlgorithms,
                                 List<AlgorithmEntry> biomeAlgorithms) {
         this.astrolabePos = astrolabePos.immutable();
         this.starLevel = starLevel;
         this.radiusBlocks = radiusBlocks;
-        this.sets = List.copyOf(sets);
+        this.structures = List.copyOf(structures);
         this.biomes = List.copyOf(biomes);
         this.history = List.copyOf(history);
         this.task = task;
@@ -160,7 +139,7 @@ public class OpenAstrolabeMessage {
         this.astrolabePos = buffer.readBlockPos();
         this.starLevel = buffer.readVarInt();
         this.radiusBlocks = buffer.readVarInt();
-        this.sets = buffer.readList(OpenAstrolabeMessage::readCatalogEntry);
+        this.structures = buffer.readList(FriendlyByteBuf::readResourceLocation);
         this.biomes = buffer.readList(FriendlyByteBuf::readResourceLocation);
         this.history = buffer.readList(OpenAstrolabeMessage::readEntry);
         this.task = buffer.readBoolean()
@@ -181,7 +160,7 @@ public class OpenAstrolabeMessage {
         buffer.writeBlockPos(astrolabePos);
         buffer.writeVarInt(starLevel);
         buffer.writeVarInt(radiusBlocks);
-        buffer.writeCollection(sets, OpenAstrolabeMessage::writeCatalogEntry);
+        buffer.writeCollection(structures, FriendlyByteBuf::writeResourceLocation);
         buffer.writeCollection(biomes, FriendlyByteBuf::writeResourceLocation);
         buffer.writeCollection(history, OpenAstrolabeMessage::writeEntry);
         buffer.writeBoolean(task != null);
@@ -216,29 +195,6 @@ public class OpenAstrolabeMessage {
      */
     private static AlgorithmEntry readAlgorithmEntry(FriendlyByteBuf buffer) {
         return new AlgorithmEntry(buffer.readResourceLocation(), buffer.readComponent());
-    }
-
-    /**
-     * 写入一条目录条目。
-     *
-     * @param buffer 网络缓冲区
-     * @param entry  目录条目
-     */
-    private static void writeCatalogEntry(FriendlyByteBuf buffer, CatalogEntry entry) {
-        buffer.writeResourceLocation(entry.id());
-        buffer.writeCollection(entry.structureIds(), FriendlyByteBuf::writeResourceLocation);
-    }
-
-    /**
-     * 读取一条目录条目。
-     *
-     * @param buffer 网络缓冲区
-     * @return 目录条目
-     */
-    private static CatalogEntry readCatalogEntry(FriendlyByteBuf buffer) {
-        ResourceLocation id = buffer.readResourceLocation();
-        List<ResourceLocation> structureIds = buffer.readList(FriendlyByteBuf::readResourceLocation);
-        return new CatalogEntry(id, structureIds);
     }
 
     /**
@@ -302,9 +258,9 @@ public class OpenAstrolabeMessage {
         return radiusBlocks;
     }
 
-    /** @return 结构集合目录（集合 ID + 集合内结构 ID） */
-    public List<CatalogEntry> sets() {
-        return sets;
+    /** @return 结构目录（结构 ID） */
+    public List<ResourceLocation> structures() {
+        return structures;
     }
 
     /** @return 群系目录（按 ID 排序） */
@@ -334,12 +290,12 @@ public class OpenAstrolabeMessage {
     }
 
     /**
-     * 目录条目数量（日志用）。
+     * 结构目录条目数量（日志用）。
      *
-     * @return 结构集合数量
+     * @return 结构数量
      */
-    public int setCount() {
-        return sets.size();
+    public int structureCount() {
+        return structures.size();
     }
 
     /**

@@ -24,7 +24,7 @@ public class AstrolabeHistoryRequestMessage {
     /** 目标类型（结构 / 群系）。 */
     private final SearchKind kind;
 
-    /** 目标 ID（结构集合 ID / 群系 ID）。 */
+    /** 目标 ID（结构 ID / 群系 ID）。 */
     private final ResourceLocation targetId;
 
     /** 已加载该目标的记录条数（下一页从这里开始）。 */

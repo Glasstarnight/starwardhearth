@@ -141,7 +141,7 @@ public final class ModNetwork {
      * 版本 46：占星仪搜索算法可由玩家在界面选择——打开包末尾新增结构 / 群系两份
      * 服务端允许的算法候选（ID + 展示名），搜索请求包末尾新增一个可空的算法 ID。
      */
-    private static final String PROTOCOL_VERSION = "46";
+    private static final String PROTOCOL_VERSION = "47";
 
     /** 模组主通道。 */
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -278,7 +278,7 @@ public final class ModNetwork {
                 .decoder(OpenAstrolabeMessage::new)
                 .consumerMainThread((message, context) -> OpenAstrolabeMessage.handle(message))
                 .add();
-        // 客户端 → 服务端：在占星仪上搜索某个结构集合
+        // 客户端 → 服务端：在占星仪上搜索某个结构
         CHANNEL.messageBuilder(AstrolabeSearchRequestMessage.class, messageId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(AstrolabeSearchRequestMessage::encode)
                 .decoder(AstrolabeSearchRequestMessage::new)
